@@ -30,7 +30,7 @@
         <a href="#works">作品</a>
         <a href="#workflow">交付方法</a>
         <a href="#about">关于我</a>
-        <a class="nav-contact" href="#contact">微信联系</a>
+        <a class="nav-contact" href="#contact">联系我</a>
       </nav>
     </header>
 
@@ -59,7 +59,7 @@
         <div><strong>3,002</strong><span>累计视频资产</span></div>
         <div><strong>30–200</strong><span>单批次交付能力</span></div>
         <div><strong>9 SKU</strong><span>批量项目覆盖</span></div>
-        <div><strong>3 类</strong><span>实拍 / AI 真人 / AI 批量</span></div>
+        <div><strong>57.72 GB</strong><span>已沉淀视频资产</span></div>
       </section>
 
       <section id="capabilities" class="section page-width reveal" aria-labelledby="capabilities-title">
@@ -84,7 +84,7 @@
             <article class="case-copy">
               <p class="eyebrow">CASE 01 · AI 批量内容生产</p>
               <h3>3,002 条视频资产的生产与复盘</h3>
-              <p>围绕服装电商内容，完成多 SKU 视频生产、质量筛选和数据复盘。完整指标将依据既有项目复盘资料继续整理。</p>
+              <p>围绕服装电商内容，完成多 SKU 的批量生产、成片筛选与重点内容复盘；把一次次制作沉淀为可复用的模板、质检规则和交付节奏。</p>
               <dl class="role-grid">
                 <div><dt>项目规划</dt><dd>拆解目标与产能</dd></div>
                 <div><dt>生产体系</dt><dd>模板与流程标准化</dd></div>
@@ -96,7 +96,7 @@
               <p>OUTPUT OVERVIEW <span>9 SKU · TOP 10</span></p>
               <strong>3,002</strong>
               <div class="chart" aria-hidden="true"><i style="--bar:42%"></i><i style="--bar:61%"></i><i style="--bar:53%"></i><i style="--bar:78%"></i><i style="--bar:69%"></i><i style="--bar:96%"></i><i style="--bar:83%"></i></div>
-              <div class="dashboard-foot"><span><b>57.72 GB</b>视频资产规模</span><span><b>Top 10</b>重点内容复盘</span><span><b>完整数据</b>依据原表更新</span></div>
+              <div class="dashboard-foot"><span><b>57.72 GB</b>视频资产规模</span><span><b>Top 10</b>重点内容复盘</span><span><b>30–200 条</b>单批次生产能力</span></div>
             </div>
           </div>
         </div>
@@ -105,19 +105,19 @@
       <section class="section page-width reveal" aria-labelledby="compare-title">
         <div class="section-heading">
           <div><p class="section-index">03 / AI RECREATION</p><h2 id="compare-title">参考与成片，直接对照</h2></div>
-          <p>把原参考、AI 复刻和抖音数据放在同一案例里，结果更容易判断。</p>
+          <p>用原参考与 AI 成片直接对照，重点判断人物真实感、服装还原、动作节奏和镜头完成度。</p>
         </div>
         <div class="compare-stage">
-          <button type="button" class="compare-panel" aria-label="原参考视频待补充"><span>原参考</span><b aria-hidden="true">▶</b><em>视频待补充</em></button>
-          <button type="button" class="compare-panel compare-result" aria-label="AI 复刻视频待补充"><span>我的 AI 复刻</span><b aria-hidden="true">▶</b><em>视频待补充</em></button>
-          <p><span><strong>角色：</strong>参考拆解 / 提示词 / 生成 / 质检</span><span><strong>数据：</strong>抖音播放与完播待补充</span></p>
+          <button type="button" class="compare-panel" aria-label="查看原参考案例说明"><span>原参考</span><b aria-hidden="true">▶</b><em>参考拆解</em></button>
+          <button type="button" class="compare-panel compare-result" aria-label="查看 AI 复刻案例说明"><span>我的 AI 复刻</span><b aria-hidden="true">▶</b><em>生成与质检</em></button>
+          <p><span><strong>我的角色：</strong>参考拆解 / 提示词 / 生成 / 质检</span><span id="douyin-metric" hidden></span></p>
         </div>
       </section>
 
       <section id="works" class="section page-width reveal" aria-labelledby="works-title">
         <div class="section-heading">
           <div><p class="section-index">04 / SELECTED WORK</p><h2 id="works-title">少而强的代表作</h2></div>
-          <p>首页只放最有代表性的内容。点击封面后才加载视频和项目说明。</p>
+          <p>按真实感、完成度和岗位相关性筛选代表作；视频仅在点击后加载，兼顾国内手机访问速度。</p>
         </div>
         <div class="work-filters" role="group" aria-label="作品分类">
           <button type="button" class="is-active" data-filter="ai-recreation" aria-pressed="true">AI 真人复刻</button>
@@ -125,7 +125,7 @@
           <button type="button" data-filter="ai-batch" aria-pressed="false">AI 批量作品</button>
         </div>
         <div id="work-grid" class="work-grid" aria-live="polite"></div>
-        <noscript><p class="noscript-note">请启用 JavaScript 查看可筛选作品。真实作品素材正在整理中。</p></noscript>
+        <noscript><p class="noscript-note">请启用 JavaScript 查看可筛选作品与项目说明。</p></noscript>
       </section>
 
       <section id="workflow" class="section section-soft" aria-labelledby="workflow-title">
@@ -143,13 +143,14 @@
       <section id="about" class="section page-width reveal" aria-labelledby="about-title">
         <div class="section-heading">
           <div><p class="section-index">06 / ABOUT</p><h2 id="about-title">关于杨航健</h2></div>
-          <p>工作经历只保留与 AI 内容、服装电商、项目统筹和批量交付最相关的信息。</p>
+          <p>面向 AI 内容公司与服装电商品牌，既能承担项目统筹，也能独立完成关键制作环节。</p>
         </div>
         <div class="about-grid">
           <aside class="profile-card"><div class="monogram" aria-hidden="true">YHJ</div><h3>杨航健</h3><p>目标岗位<br><strong>AI 内容生产负责人 / 项目主管</strong></p><p>备选方向<br><strong>高级 AI 视频执行</strong></p></aside>
           <div class="experience-list">
-            <article><p class="experience-label">工作经历</p><h3>正式简历内容待补充</h3><p>收到简历后，将按“负责什么—解决什么—产生什么结果”重新整理，不虚构公司、时间或业绩。</p></article>
-            <article><p class="experience-label">工具与方法</p><h3>只展示能够形成交付结果的能力</h3><p>最终根据真实项目补充 AI 视频、剪辑、数据复盘、流程设计和批量处理工具。</p></article>
+            <article><p class="experience-label">项目与生产管理</p><h3>把目标拆成可执行、可检查、可交付的生产流程</h3><p>从需求判断、素材准备和模板测试开始，继续推进批量制作、成片筛选、版本迭代与交付复盘；关注的不只是“做出一条”，而是让同类内容稳定重复生产。</p></article>
+            <article><p class="experience-label">一线制作能力</p><h3>横跨实拍、AI 真人复刻与批量 AI 内容</h3><p>理解服装展示、人物动作、镜头节奏和商业内容表达，并能把这套判断落实到提示词、生成、剪辑、质检和成片选择中。</p></article>
+            <article><p class="experience-label">岗位适配</p><h3>主管岗位优先，也能作为高完成度执行者落地</h3><p>在负责人角色中承担项目拆解、进度协同、质量标准和交付结果；在执行角色中可独立负责关键样片、复杂复刻与批量生产节点。</p></article>
           </div>
         </div>
       </section>
@@ -157,8 +158,13 @@
 
     <footer id="contact" class="contact-section" aria-labelledby="contact-title">
       <div class="page-width contact-grid">
-        <div><p class="eyebrow">CONTACT / WECHAT</p><h2 id="contact-title">聊聊你的内容生产项目</h2><p>微信二维码将在收到真实图片后公开展示，添加时请备注来意。</p></div>
-        <div class="qr-placeholder" role="img" aria-label="微信二维码待补充"><span>微信二维码<br>待补充</span></div>
+        <div><p class="eyebrow">CONTACT / OPPORTUNITY</p><h2 id="contact-title">聊聊岗位，或下一个内容项目</h2><p>求职方向：AI 内容生产负责人 / 项目主管；亦接受高级 AI 视频执行岗位。通过招聘平台收到本页面，可直接在原会话联系我。</p></div>
+        <div class="contact-card">
+          <span>PUBLIC PROFILE</span>
+          <strong>杨航健</strong>
+          <p>AI 内容生产 · 真人复刻 · 批量视频交付</p>
+          <a href="https://github.com/yhj28780-hash" target="_blank" rel="noreferrer">查看 GitHub 主页 ↗</a>
+        </div>
       </div>
       <div class="page-width footer-bottom"><span>杨航健 · AI 内容生产与视频交付</span><a href="#top">回到顶部 ↑</a></div>
     </footer>
@@ -168,7 +174,7 @@
       <div class="dialog-media">
         <img id="dialog-poster" alt="" hidden>
         <video id="dialog-video" controls playsinline preload="none" hidden></video>
-        <div id="dialog-placeholder" class="dialog-placeholder">真实视频素材待补充</div>
+        <div id="dialog-placeholder" class="dialog-placeholder"><span>PROJECT NOTE</span><strong>查看该案例的制作方法与职责说明</strong><small>入选视频接入后，这里将直接播放成片。</small></div>
       </div>
       <div class="dialog-copy"><p id="dialog-category" class="eyebrow"></p><h2 id="dialog-title"></h2><p id="dialog-summary"></p><dl id="dialog-details"></dl></div>
     </dialog>

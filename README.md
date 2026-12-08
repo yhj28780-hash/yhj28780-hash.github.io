@@ -20,14 +20,13 @@ npm test
 
 部署后访问：`https://yhj28780-hash.github.io/`
 
-真实作品、简历和微信二维码尚未加入，目前页面会明确显示待补充状态，不使用虚构资料。
+页面定位、简历表达、项目说明、联系区域与响应式交互已经定稿。后续只更新两类真实素材，不改页面结构。
 
-## 内容替换位置
+## 两次内容更新
 
-- 作品标题、分类、角色和数据：`site-content.js`
-- 首屏视觉：`assets/hero/hero-portal.webp`
-- 微信二维码：建议保存为 `assets/contact/wechat-qr.webp`，再替换 `index.html` 中的二维码占位区
-- 作品封面与视频：建议分别放在 `assets/works/posters/` 与 `assets/works/videos/`；视频较大时优先使用独立视频存储
-- 工作经历和个人介绍：`index.html` 的 `#about` 区域
+1. 抖音数据：在 `site-content.js` 中填写 `DOUYIN_METRICS`。
+2. 作品视频：将入选封面与视频放入 `assets/works/`，并更新 `PORTFOLIO_WORKS` 中的 `poster` 与 `video`。
+
+视频较大时优先使用适合国内访问的独立视频存储；页面始终按点击加载，避免首页一次性请求全部媒体。
 
 网站使用纯 HTML、CSS 和 JavaScript，不需要构建步骤。推送到仓库 `main` 分支后由 GitHub Pages 直接发布。

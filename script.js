@@ -1,6 +1,8 @@
 const works = window.PORTFOLIO_WORKS || [];
 const categoryLabels = window.PORTFOLIO_CATEGORY_LABELS || {};
+const douyinMetrics = window.DOUYIN_METRICS;
 const workGrid = document.querySelector("#work-grid");
+const douyinMetric = document.querySelector("#douyin-metric");
 const filterButtons = [...document.querySelectorAll("[data-filter]")];
 const dialog = document.querySelector("#work-dialog");
 const dialogVideo = document.querySelector("#dialog-video");
@@ -33,7 +35,7 @@ function createWorkCard(work, index) {
 
   const status = document.createElement("span");
   status.className = "work-status";
-  status.textContent = work.video ? "播放作品" : "素材待补充";
+  status.textContent = work.video ? "播放作品" : "查看案例";
 
   const meta = document.createElement("span");
   meta.className = "work-meta";
@@ -133,6 +135,14 @@ dialog?.addEventListener("click", (event) => {
 document.querySelectorAll(".compare-panel").forEach((button) => {
   button.addEventListener("click", () => openWork("ai-recreation-01"));
 });
+
+if (douyinMetric && douyinMetrics?.text) {
+  const label = douyinMetrics.label || "抖音表现";
+  const heading = document.createElement("strong");
+  heading.textContent = `${label}：`;
+  douyinMetric.replaceChildren(heading, document.createTextNode(douyinMetrics.text));
+  douyinMetric.hidden = false;
+}
 
 function closeMobileMenu() {
   menuToggle?.setAttribute("aria-expanded", "false");
