@@ -1,0 +1,8 @@
+{
+  "name": "yanghangjian-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "node tests/site-smoke.mjs",
+    "serve": "python -m http.server 4173"
+  }
+}
