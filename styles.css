@@ -335,6 +335,17 @@ img, video { display: block; max-width: 100%; }
 .work-filters button { padding: 9px 14px; border: 0; border-radius: 999px; background: #dfe3e0; cursor: pointer; font-size: 12px; }
 .work-filters button.is-active { background: var(--ink); color: var(--white); }
 .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; min-height: 300px; }
+.works-actions { display: flex; justify-content: center; margin-top: 24px; }
+.works-toggle {
+  min-width: 180px;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.works-toggle:hover { background: var(--ink); color: var(--white); transform: translateY(-2px); }
 .work-card {
   position: relative;
   min-height: 360px;
@@ -488,6 +499,7 @@ img, video { display: block; max-width: 100%; }
   .section { padding-block: 72px; }
   .section-heading { grid-template-columns: 1fr; gap: 16px; }
   .capability-grid, .work-grid { grid-template-columns: 1fr; }
+  .works-toggle { width: 100%; }
   .capability-card { min-height: 220px; }
   .compare-panel { min-height: 340px; }
   .dialog-media { min-height: 340px; }

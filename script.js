@@ -4,6 +4,7 @@ const douyinMetrics = window.DOUYIN_METRICS;
 const workGrid = document.querySelector("#work-grid");
 const douyinMetric = document.querySelector("#douyin-metric");
 const filterButtons = [...document.querySelectorAll("[data-filter]")];
+const worksToggle = document.querySelector("#works-toggle");
 const dialog = document.querySelector("#work-dialog");
 const dialogVideo = document.querySelector("#dialog-video");
 const dialogPoster = document.querySelector("#dialog-poster");
@@ -17,6 +18,9 @@ const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobileMenuMedia = window.matchMedia("(max-width: 820px)");
+const INITIAL_VISIBLE_WORKS = 6;
+let activeCategory = "ai-recreation";
+let expandedCategory = null;
 
 function createWorkCard(work, index) {
   const button = document.createElement("button");
@@ -55,10 +59,22 @@ function createWorkCard(work, index) {
   return button;
 }
 
+function updateWorksToggle(category, total) {
+  if (!worksToggle) return;
+  const expanded = expandedCategory === category;
+  worksToggle.hidden = total <= INITIAL_VISIBLE_WORKS;
+  worksToggle.textContent = expanded ? "收起作品" : `查看更多作品（共 ${total} 个）`;
+  worksToggle.setAttribute("aria-expanded", String(expanded));
+}
+
 function renderWorks(category) {
   if (!workGrid) return;
+  activeCategory = category;
   const selectedWorks = works.filter((work) => work.category === category);
-  workGrid.replaceChildren(...selectedWorks.map(createWorkCard));
+  const expanded = expandedCategory === category;
+  const visibleWorks = expanded ? selectedWorks : selectedWorks.slice(0, INITIAL_VISIBLE_WORKS);
+  workGrid.replaceChildren(...visibleWorks.map(createWorkCard));
+  updateWorksToggle(category, selectedWorks.length);
 }
 
 function appendDetail(term, description) {
@@ -122,8 +138,14 @@ filterButtons.forEach((button) => {
       item.classList.toggle("is-active", active);
       item.setAttribute("aria-pressed", String(active));
     });
+    expandedCategory = null;
     renderWorks(button.dataset.filter);
   });
+});
+
+worksToggle?.addEventListener("click", () => {
+  expandedCategory = expandedCategory === activeCategory ? null : activeCategory;
+  renderWorks(activeCategory);
 });
 
 dialogClose?.addEventListener("click", () => dialog.close());

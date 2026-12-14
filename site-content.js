@@ -114,3 +114,73 @@ window.PORTFOLIO_WORKS = [
     tone: "indigo",
   },
 ];
+
+const RESERVED_WORK_TITLES = {
+  "ai-recreation": [
+    "表情与微动作还原",
+    "多镜头人物一致性",
+    "服装换款真人化",
+    "室内场景复刻",
+    "户外动态复刻",
+    "运镜与构图复现",
+    "人物身份稳定",
+    "商品展示动作复刻",
+    "高难度综合复刻",
+  ],
+  "real-shoot": [
+    "服装细节展示",
+    "城市外景街拍",
+    "室内棚拍执行",
+    "模特动作引导",
+    "单款多搭拍摄",
+    "真人口播种草",
+    "短视频节奏剪辑",
+    "多平台画幅交付",
+    "实拍作品精选",
+  ],
+  "ai-batch": [
+    "30条小批次验证",
+    "多 SKU 并行生产",
+    "多场景批量生成",
+    "横竖版同步交付",
+    "模板复用与扩产",
+    "批量质量抽检",
+    "版本管理与返修",
+    "成片归档与检索",
+    "数据反馈与迭代",
+  ],
+};
+
+const RESERVED_WORK_COPY = {
+  "ai-recreation": {
+    summary: "此展示位用于接入经过筛选的 AI 真人复刻作品，并展示人物、动作、服装与镜头还原能力。",
+    role: "参考拆解 / 人物控制 / 生成筛选 / 成片质检",
+  },
+  "real-shoot": {
+    summary: "此展示位用于接入经过筛选的真人实拍作品，并展示拍摄执行、动作引导与成片交付能力。",
+    role: "内容拆解 / 拍摄执行 / 动作引导 / 后期交付",
+  },
+  "ai-batch": {
+    summary: "此展示位用于接入经过筛选的批量 AI 作品，并展示模板、产能、质量控制与数据复盘能力。",
+    role: "模板验证 / 批量生产 / 质量控制 / 数据复盘",
+  },
+};
+
+const RESERVED_WORK_TONES = ["rose", "jade", "gold", "sand", "slate", "olive", "cyan", "amber", "indigo"];
+
+Object.entries(RESERVED_WORK_TITLES).forEach(([category, titles]) => {
+  titles.forEach((title, index) => {
+    const slotNumber = index + 4;
+    window.PORTFOLIO_WORKS.push({
+      id: `${category}-${String(slotNumber).padStart(2, "0")}`,
+      title,
+      category,
+      summary: RESERVED_WORK_COPY[category].summary,
+      role: RESERVED_WORK_COPY[category].role,
+      metrics: "作品数据将在视频与平台记录核对后补入",
+      poster: "",
+      video: "",
+      tone: RESERVED_WORK_TONES[index],
+    });
+  });
+});
