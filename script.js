@@ -19,7 +19,7 @@ const siteNav = document.querySelector("#site-nav");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobileMenuMedia = window.matchMedia("(max-width: 820px)");
 const INITIAL_VISIBLE_WORKS = 6;
-let activeCategory = "ai-recreation";
+let activeCategory = "ai-batch";
 let expandedCategory = null;
 
 function createWorkCard(work, index) {
@@ -39,7 +39,7 @@ function createWorkCard(work, index) {
 
   const status = document.createElement("span");
   status.className = "work-status";
-  status.textContent = work.video ? "播放作品" : "查看案例";
+  status.textContent = work.resultTag || (work.video ? "播放作品" : "查看案例");
 
   const meta = document.createElement("span");
   meta.className = "work-meta";
@@ -51,7 +51,11 @@ function createWorkCard(work, index) {
   title.textContent = work.title;
 
   const role = document.createElement("span");
-  role.textContent = work.role;
+  role.textContent = work.category === "ai-batch" ? work.metrics : work.role;
+
+  if (work.category === "ai-batch") {
+    role.classList.add("work-result");
+  }
 
   meta.append(number, title, role);
   button.append(artwork, status, meta);
@@ -97,6 +101,11 @@ function openWork(workId) {
   dialogDetails.replaceChildren();
   appendDetail("我的角色", work.role);
   appendDetail("结果数据", work.metrics);
+  if (work.sku) appendDetail("款号", work.sku);
+  if (work.platform || work.publishedAt) {
+    appendDetail("发布记录", [work.platform, work.publishedAt].filter(Boolean).join(" · "));
+  }
+  if (work.evidenceNote) appendDetail("数据说明", work.evidenceNote);
 
   dialogPoster.hidden = true;
   dialogPoster.removeAttribute("src");
@@ -201,4 +210,4 @@ if (reducedMotion.matches || !("IntersectionObserver" in window)) {
   revealElements.forEach((element) => observer.observe(element));
 }
 
-renderWorks("ai-recreation");
+renderWorks("ai-batch");
