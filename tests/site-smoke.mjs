@@ -70,6 +70,18 @@ assert.match(html, /data-track=["']resume_preview["']/);
 assert.match(html, /data-track=["']resume_download["']/);
 assert.match(html, /data-track=["']works_view["']/);
 
+const ogPath = new URL("../assets/brand/og-cover.png", import.meta.url);
+const faviconPath = new URL("../assets/brand/favicon.png", import.meta.url);
+assert.ok(existsSync(ogPath), "social preview image should exist");
+assert.ok(existsSync(faviconPath), "PNG favicon should exist");
+assert.match(html, /property=["']og:image["'] content=["']https:\/\/yhj28780-hash\.github\.io\/assets\/brand\/og-cover\.png["']/);
+assert.match(html, /name=["']twitter:card["'] content=["']summary_large_image["']/);
+assert.match(html, /name=["']twitter:image["'] content=["']https:\/\/yhj28780-hash\.github\.io\/assets\/brand\/og-cover\.png["']/);
+assert.match(html, /rel=["']icon["'][^>]*href=["']assets\/brand\/favicon\.png["']/);
+assert.match(html, /type=["']application\/ld\+json["']/);
+assert.match(html, /"@type"\s*:\s*"Person"/);
+assert.match(html, /"name"\s*:\s*"杨航健"/);
+
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 assert.match(css, /\.hero-resume-card/);
 assert.match(css, /\.hero-resume-actions/);
