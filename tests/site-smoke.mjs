@@ -95,6 +95,7 @@ assert.match(css, /:focus-visible/);
 
 const content = readFileSync(new URL("../site-content.js", import.meta.url), "utf8");
 const script = readFileSync(new URL("../script.js", import.meta.url), "utf8");
+assert.doesNotMatch(content, /assets\/works\/real-shoot\//);
 assert.match(script, /let activeCategory = ["']real-shoot["']/);
 assert.match(script, /renderWorks\(["']real-shoot["']\)/);
 assert.match(content, /window\.PORTFOLIO_WORKS/);
@@ -128,6 +129,27 @@ assert.ok(batchWorks.every((work) => work.evidenceNote.includes("同款代表作
 const realShootWorks = portfolioWorks.filter((work) => work.category === "real-shoot");
 const realShootMetrics = sandbox.window.REAL_SHOOT_METRICS;
 assert.equal(realShootMetrics.length, 16);
+assert.deepEqual(
+  Array.from(realShootMetrics, (work) => [work.sku, work.quarter, work.rank, work.clicks, work.salesAmount]),
+  [
+    ["X53X042", "Q2", 4, 3033435, 417400.14],
+    ["X64E005", "Q2", 5, 1664700, 399114.84],
+    ["X59X004", "Q2", 7, 3540256, 365598.3],
+    ["X63X008", "Q2", 8, 3011500, 347481.18],
+    ["X64E011", "Q2", 11, 1836551, 275238.27],
+    ["X55E011", "Q2", 14, 1685550, 255972.5],
+    ["X51L016", "Q2", 16, 1502019, 239355.84],
+    ["X55B003", "Q2", 17, 1617140, 235970.84],
+    ["X53Z022", "Q2", 20, 1727705, 218804.55],
+    ["X53X042", "Q3", 3, 1548807, 162645.06],
+    ["X59X004", "Q3", 5, 1677918, 143078.68],
+    ["C64Z019", "Q3", 10, 570731, 111879.56],
+    ["X64E005", "Q3", 13, 637120, 110019.78],
+    ["X53Z022", "Q3", 15, 905423, 107233.95],
+    ["X51L016", "Q3", 19, 822010, 97641.32],
+    ["X63X008", "Q3", 20, 1031096, 96950.98],
+  ],
+);
 assert.equal(new Set(realShootMetrics.map((work) => work.sku)).size, 10);
 assert.equal(realShootMetrics[0].clicks, 3033435);
 assert.equal(realShootMetrics[0].salesAmount, 417400.14);
