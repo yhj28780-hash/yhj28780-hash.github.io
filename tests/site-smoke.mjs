@@ -25,6 +25,14 @@ assert.ok(!existsSync(new URL("../hero-data.css", import.meta.url)), "legacy inl
 assert.ok(!existsSync(new URL("../assets/hero/hero-portal.webp", import.meta.url)), "legacy hero asset should be removed");
 assert.match(html, /site-content\.js/);
 assert.match(html, /script\.js/);
+assert.match(html, /class=["'][^"']*button-secondary[^"']*["'][^>]*href=["']#works["'][^>]*>我的作品<\/a>/);
+
+const filterMarkup = html.match(/<div class=["']work-filters["'][\s\S]*?<\/div>/)?.[0] || "";
+const realShootIndex = filterMarkup.indexOf('data-filter="real-shoot"');
+const recreationIndex = filterMarkup.indexOf('data-filter="ai-recreation"');
+const batchIndex = filterMarkup.indexOf('data-filter="ai-batch"');
+assert.ok(realShootIndex >= 0 && realShootIndex < recreationIndex && recreationIndex < batchIndex);
+assert.match(filterMarkup, /class=["']is-active["'][^>]*data-filter=["']real-shoot["'][^>]*aria-pressed=["']true["']/);
 
 const resumeRelativePath = "assets/resume/yang-hangjian-ai-video-resume-v2.pdf";
 const resumePath = new URL(`../${resumeRelativePath}`, import.meta.url);
@@ -51,6 +59,8 @@ assert.match(css, /:focus-visible/);
 
 const content = readFileSync(new URL("../site-content.js", import.meta.url), "utf8");
 const script = readFileSync(new URL("../script.js", import.meta.url), "utf8");
+assert.match(script, /let activeCategory = ["']real-shoot["']/);
+assert.match(script, /renderWorks\(["']real-shoot["']\)/);
 assert.match(content, /window\.PORTFOLIO_WORKS/);
 assert.match(content, /window\.DOUYIN_METRICS/);
 const sandbox = { window: {} };

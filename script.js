@@ -32,7 +32,7 @@ const resumeDialogClose = document.querySelector(".resume-dialog-close");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobileMenuMedia = window.matchMedia("(max-width: 820px)");
 const INITIAL_VISIBLE_WORKS = 6;
-let activeCategory = "ai-batch";
+let activeCategory = "real-shoot";
 let expandedCategory = null;
 let activeComparison = null;
 let lastResumeTrigger = null;
@@ -395,4 +395,4 @@ if (reducedMotion.matches || !("IntersectionObserver" in window)) {
 }
 
 renderComparisons();
-renderWorks("ai-batch");
+renderWorks("real-shoot");
