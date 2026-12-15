@@ -275,22 +275,42 @@ window.REAL_SHOOT_METRICS = window.PORTFOLIO_WORKS
     salesAmount: work.salesAmount,
   }));
 
-const REAL_SHOOT_GALLERY = [
+const REAL_SHOOT_GALLERY_FILES = [
   "C61Z041", "C65J013", "C65Z008", "Q61J007", "Q64Z002", "Q65E004", "Q65Z002",
   "X61Z034", "X61Z035", "X63J023", "X63J047", "X63Z039", "X64E001", "X64E050",
   "X64X002", "X64Y035", "X64Z049", "X64Z076", "X69X014",
-].map((sku, index) => ({
-  id: `real-shoot-gallery-${String(index + 1).padStart(2, "0")}`,
-  title: `真人实拍｜${sku}`,
-  category: "real-shoot",
-  summary: "用户亲自筛选的女装真人实拍成片。作品卡仅标注自身款号，不绑定其他款号的季度数据。",
-  role: "真人实拍 / 成片筛选 / 作品交付",
-  sku,
-  resultTag: "真人实拍",
-  poster: `assets/works/real-shoot-gallery/${sku.toLowerCase()}.webp`,
-  video: `assets/works/real-shoot-gallery/${sku.toLowerCase()}.mp4`,
-  tone: ["rose", "jade", "gold", "sand", "slate", "olive", "cyan", "amber", "indigo"][index % 9],
-}));
+];
+
+const REAL_SHOOT_GALLERY = REAL_SHOOT_GALLERY_FILES.map((fileSku, index) => {
+  const metric = window.REAL_SHOOT_METRICS[index];
+  const sequence = String(index + 1).padStart(2, "0");
+  const publicSku = metric?.sku || null;
+  const quarter = metric?.quarter || null;
+
+  return {
+    id: `real-shoot-gallery-${sequence}`,
+    title: metric
+      ? `真人实拍｜${publicSku} · ${quarter}`
+      : `真人实拍｜补充作品 ${String(index - window.REAL_SHOOT_METRICS.length + 1).padStart(2, "0")}`,
+    category: "real-shoot",
+    summary: metric
+      ? `第 ${sequence} 组数据对应的视频展示；使用新实拍成片替换画面，对外保留原数据款号与季度标识。`
+      : "补充真人实拍成片，不绑定季度数据，也不显示素材文件名。",
+    role: "真人实拍 / 成片筛选 / 作品交付",
+    sku: publicSku,
+    quarter,
+    rank: metric?.rank,
+    clicks: metric?.clicks,
+    salesAmount: metric?.salesAmount,
+    metrics: metric
+      ? `${Number(metric.clicks).toLocaleString("zh-CN")} 点击 · ¥${Number(metric.salesAmount).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 销售额`
+      : null,
+    resultTag: metric ? `${quarter} 销售 TOP ${metric.rank}` : "补充作品",
+    poster: `assets/works/real-shoot-gallery/${fileSku.toLowerCase()}.webp`,
+    video: `assets/works/real-shoot-gallery/${fileSku.toLowerCase()}.mp4`,
+    tone: ["rose", "jade", "gold", "sand", "slate", "olive", "cyan", "amber", "indigo"][index % 9],
+  };
+});
 
 window.PORTFOLIO_WORKS = [
   ...window.PORTFOLIO_WORKS.filter((work) => work.category !== "real-shoot"),

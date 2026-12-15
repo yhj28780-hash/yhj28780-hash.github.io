@@ -59,8 +59,6 @@ assert.equal(batchWorks[1].salesCount, 5);
 assert.ok(batchWorks.every((work) => work.poster && work.video));
 assert.ok(batchWorks.every((work) => work.evidenceNote.includes("同款代表作品")));
 const realShootWorks = portfolioWorks.filter((work) => work.category === "real-shoot");
-assert.equal(new Set(realShootWorks.map((work) => work.sku)).size, 19);
-assert.ok(realShootWorks.every((work) => work.poster && work.video && !work.clicks && !work.salesAmount));
 const realShootMetrics = sandbox.window.REAL_SHOOT_METRICS;
 assert.equal(realShootMetrics.length, 16);
 assert.equal(new Set(realShootMetrics.map((work) => work.sku)).size, 10);
@@ -68,6 +66,13 @@ assert.equal(realShootMetrics[0].clicks, 3033435);
 assert.equal(realShootMetrics[0].salesAmount, 417400.14);
 assert.equal(realShootMetrics[15].quarter, "Q3");
 assert.ok(realShootMetrics.every((work) => work.sku && work.quarter && work.rank && work.clicks && work.salesAmount));
+assert.ok(realShootWorks.every((work) => work.poster && work.video));
+assert.deepEqual(
+  Array.from(realShootWorks.slice(0, 16), (work) => `${work.sku}-${work.quarter}`),
+  Array.from(realShootMetrics, (work) => `${work.sku}-${work.quarter}`),
+);
+assert.ok(realShootWorks.slice(0, 16).every((work) => work.clicks && work.salesAmount && work.metrics));
+assert.ok(realShootWorks.slice(16).every((work) => !work.sku && !work.clicks && !work.salesAmount));
 for (const work of batchWorks) {
   if (!work.poster || !work.video) continue;
   const posterPath = new URL(`../${work.poster}`, import.meta.url);
