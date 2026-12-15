@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yhj28780-hash.github.io/sitemap.xml
+Sitemap: https://yanghangjian.top/sitemap.xml

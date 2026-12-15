@@ -82,9 +82,9 @@ const ogPath = new URL("../assets/brand/og-cover.png", import.meta.url);
 const faviconPath = new URL("../assets/brand/favicon.png", import.meta.url);
 assert.ok(existsSync(ogPath), "social preview image should exist");
 assert.ok(existsSync(faviconPath), "PNG favicon should exist");
-assert.match(html, /property=["']og:image["'] content=["']https:\/\/yhj28780-hash\.github\.io\/assets\/brand\/og-cover\.png["']/);
+assert.match(html, /property=["']og:image["'] content=["']https:\/\/yanghangjian\.top\/assets\/brand\/og-cover\.png["']/);
 assert.match(html, /name=["']twitter:card["'] content=["']summary_large_image["']/);
-assert.match(html, /name=["']twitter:image["'] content=["']https:\/\/yhj28780-hash\.github\.io\/assets\/brand\/og-cover\.png["']/);
+assert.match(html, /name=["']twitter:image["'] content=["']https:\/\/yanghangjian\.top\/assets\/brand\/og-cover\.png["']/);
 assert.match(html, /rel=["']icon["'][^>]*href=["']assets\/brand\/favicon\.png["']/);
 assert.match(html, /type=["']application\/ld\+json["']/);
 assert.match(html, /"@type"\s*:\s*"Person"/);
@@ -106,9 +106,10 @@ assert.match(css, /\.data-provenance/);
 
 const robots = readFileSync(new URL("../robots.txt", import.meta.url), "utf8");
 const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
-assert.match(robots, /Sitemap: https:\/\/yhj28780-hash\.github\.io\/sitemap\.xml/);
-assert.match(sitemap, /<loc>https:\/\/yhj28780-hash\.github\.io\/<\/loc>/);
-assert.ok(!existsSync(new URL("../CNAME", import.meta.url)), "CNAME must wait for the purchased domain");
+assert.match(robots, /Sitemap: https:\/\/yanghangjian\.top\/sitemap\.xml/);
+assert.match(sitemap, /<loc>https:\/\/yanghangjian\.top\/<\/loc>/);
+const cname = readFileSync(new URL("../CNAME", import.meta.url), "utf8").trim();
+assert.equal(cname, "yanghangjian.top");
 
 const content = readFileSync(new URL("../site-content.js", import.meta.url), "utf8");
 const script = readFileSync(new URL("../script.js", import.meta.url), "utf8");
@@ -270,7 +271,7 @@ assert.doesNotMatch(html, /<b>57\.72 GB<\/b>视频资产规模/);
 assert.doesNotMatch(html, /<b>9 SKU<\/b>项目覆盖/);
 
 assert.match(html, /杨航健｜AI 内容生产负责人/);
-assert.match(html, /https:\/\/yhj28780-hash\.github\.io\//);
+assert.match(html, /https:\/\/yanghangjian\.top\//);
 assert.match(html, /AI 内容生产负责人 \/ 项目主管/);
 assert.match(html, /可直接扫码添加微信，沟通岗位或内容项目/);
 assert.match(html, /https:\/\/github\.com\/yhj28780-hash/);
