@@ -26,6 +26,20 @@ assert.ok(!existsSync(new URL("../assets/hero/hero-portal.webp", import.meta.url
 assert.match(html, /site-content\.js/);
 assert.match(html, /script\.js/);
 
+const resumeRelativePath = "assets/resume/yang-hangjian-ai-video-resume-v2.pdf";
+const resumePath = new URL(`../${resumeRelativePath}`, import.meta.url);
+assert.ok(existsSync(resumePath), "verified V2 resume PDF should exist");
+if (existsSync(resumePath)) {
+  const resumeBytes = readFileSync(resumePath);
+  assert.ok(resumeBytes.length > 200_000, "resume PDF should retain the verified source quality");
+  assert.equal(resumeBytes.subarray(0, 4).toString("ascii"), "%PDF");
+}
+assert.equal((html.match(/data-resume-open/g) || []).length, 2);
+assert.match(html, /id=["']resume-dialog["']/);
+assert.match(html, /id=["']resume-preview["']/);
+assert.match(html, /download=["']杨航健_AI视频项目负责人_简历_V2\.pdf["']/);
+assert.match(html, new RegExp(resumeRelativePath.replaceAll("/", "\\/")));
+
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 assert.match(css, /assets\/hero\/hero-studio\.webp/);
 const heroPath = new URL("../assets/hero/hero-studio.webp", import.meta.url);

@@ -455,6 +455,8 @@ img, video { display: block; max-width: 100%; }
 .profile-card h3 { margin: 28px 0 22px; font-size: 32px; }
 .profile-card p { color: #aeb8bd; font-size: 12px; line-height: 1.75; }
 .profile-card strong { color: var(--white); font-size: 13px; }
+.profile-resume-link { display: inline-flex; margin-top: 20px; padding: 11px 16px; border-radius: 999px; background: var(--mint); color: var(--ink); font-size: 11px; font-weight: 800; }
+.profile-resume-link:hover { background: #8be1cf; }
 .experience-list { padding: 6px 0; }
 .experience-list article { padding: 0 0 28px 22px; border-left: 2px solid #6ac7b3; }
 .experience-list article:last-child { padding-bottom: 0; }
@@ -474,6 +476,24 @@ img, video { display: block; max-width: 100%; }
 .contact-card a:hover { background: #8be1cf; }
 .footer-bottom { display: flex; justify-content: space-between; margin-top: 70px; padding-top: 20px; border-top: 1px solid #323a3e; color: #8f9a9f; font-size: 11px; }
 .footer-bottom a { color: var(--white); }
+
+.resume-dialog { width: min(1180px, calc(100vw - 32px)); height: min(92vh, 920px); max-width: none; max-height: none; padding: 0; border: 1px solid #394348; border-radius: 20px; background: var(--ink); color: var(--white); overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,.55); }
+.resume-dialog::backdrop { background: rgba(3,8,10,.82); backdrop-filter: blur(8px); }
+.resume-dialog-shell { display: grid; grid-template-rows: auto minmax(0,1fr); height: 100%; }
+.resume-dialog-header { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 18px 22px; border-bottom: 1px solid #394348; }
+.resume-dialog-header .eyebrow { margin: 0; }
+.resume-dialog-header h2 { margin: 4px 0 0; font-size: clamp(20px,3vw,30px); }
+.resume-dialog-actions { display: flex; align-items: center; gap: 10px; }
+.resume-dialog-actions a, .resume-dialog-close { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid #465158; border-radius: 999px; color: var(--white); background: #171d21; font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
+.resume-dialog-actions a:hover, .resume-dialog-close:hover { border-color: #748187; }
+.resume-download-link { border-color: var(--mint) !important; background: var(--mint) !important; color: var(--ink) !important; font-weight: 800 !important; }
+.resume-dialog-close { width: 40px; padding: 0; font-size: 24px; }
+.resume-preview-wrap { min-height: 0; padding: 12px; background: #242a2d; }
+.resume-preview { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #f4f2ec; }
+.resume-preview-fallback { display: grid; place-content: center; height: 100%; padding: 28px; color: var(--ink); text-align: center; }
+.resume-preview-fallback p { color: var(--muted); }
+.resume-preview-fallback a { display: inline-flex; justify-self: center; padding: 11px 16px; border-radius: 999px; background: var(--mint-dark); color: var(--white); font-weight: 800; }
+body.resume-preview-open { overflow: hidden; }
 
 .work-dialog {
   width: min(920px, calc(100% - 32px));
@@ -569,6 +589,13 @@ img, video { display: block; max-width: 100%; }
   .capability-card { min-height: 220px; }
   .compare-panel { min-height: 340px; }
   .dialog-media { min-height: 340px; }
+  .resume-dialog { width: 100vw; height: 100svh; border: 0; border-radius: 0; }
+  .resume-dialog-header { position: relative; align-items: flex-start; flex-direction: column; padding: 18px; }
+  .resume-dialog-header > div:first-child { padding-right: 48px; }
+  .resume-dialog-actions { width: 100%; flex-wrap: wrap; }
+  .resume-dialog-actions a { flex: 1 1 135px; }
+  .resume-dialog-close { position: absolute; top: 16px; right: 16px; }
+  .resume-preview-wrap { padding: 8px; }
 }
 
 @media (max-width: 580px) {
