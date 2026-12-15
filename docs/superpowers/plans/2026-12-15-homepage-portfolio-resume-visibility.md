@@ -15,6 +15,7 @@
 - Do not modify `site-content.js`, `assets/works/`, any video file, SKU, exposure UV, sales amount, or portfolio item ordering inside a category.
 - Keep `assets/resume/yang-hangjian-ai-video-resume-v2.pdf` byte-for-byte unchanged.
 - Keep the existing resume dialog and progressive-enhancement behavior.
+- Use `6,000+` as the four-year career total and `1,200+` as the monthly output since August 2026 in the homepage cover metrics; keep `3,002` only in the specific AI batch case.
 - Change only the hero work link, filter button order/default, hero resume summary, responsive styles, and their tests.
 - Preserve the existing GitHub Pages architecture and public URL.
 
@@ -124,7 +125,8 @@ Update the current resume-trigger count from `2` to `3`, then add these HTML ass
 ```js
 assert.match(html, /class=["'][^"']*hero-resume-card[^"']*["']/);
 assert.match(html, /AI 视频项目负责人 \+ 摄像师/);
-assert.match(html, /单人月均完成约 1,200 条各类视频/);
+assert.match(html, /四年累计完成 6,000\+ 条视频/);
+assert.match(html, /2026 年 8 月起单人单月各类视频产出约 1,200 条/);
 assert.match(html, /class=["'][^"']*hero-resume-preview[^"']*["'][^>]*data-resume-open/);
 assert.match(html, /class=["'][^"']*hero-resume-download[^"']*["'][^>]*download=["']杨航健_AI视频项目负责人_简历_V2\.pdf["']/);
 ```
@@ -149,7 +151,7 @@ Insert this block immediately after `.hero-actions` in `index.html`:
   <div class="hero-resume-copy">
     <p class="hero-resume-label">个人简历 / RESUME</p>
     <h2>杨航健 <span>AI 视频项目负责人 + 摄像师</span></h2>
-    <p>独立负责服装全品类的抖音、电商主图、真人实拍与 AI 视频内容产出；自 8 月中旬起，单人月均完成约 1,200 条各类视频。</p>
+    <p>独立负责服装全品类的抖音、电商主图、真人实拍与 AI 视频内容产出；四年累计完成 6,000+ 条视频，2026 年 8 月起单人单月各类视频产出约 1,200 条。</p>
   </div>
   <div class="hero-resume-actions">
     <a class="hero-resume-preview" href="assets/resume/yang-hangjian-ai-video-resume-v2.pdf" data-resume-open>预览完整简历</a>

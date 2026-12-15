@@ -42,13 +42,23 @@ if (existsSync(resumePath)) {
   assert.ok(resumeBytes.length > 200_000, "resume PDF should retain the verified source quality");
   assert.equal(resumeBytes.subarray(0, 4).toString("ascii"), "%PDF");
 }
-assert.equal((html.match(/data-resume-open/g) || []).length, 2);
+assert.equal((html.match(/data-resume-open/g) || []).length, 3);
 assert.match(html, /id=["']resume-dialog["']/);
 assert.match(html, /id=["']resume-preview["']/);
 assert.match(html, /download=["']杨航健_AI视频项目负责人_简历_V2\.pdf["']/);
 assert.match(html, new RegExp(resumeRelativePath.replaceAll("/", "\\/")));
+assert.match(html, /class=["'][^"']*hero-resume-card[^"']*["']/);
+assert.match(html, /AI 视频项目负责人 \+ 摄像师/);
+assert.match(html, /四年累计完成 6,000\+ 条视频/);
+assert.match(html, /2026 年 8 月起单人单月各类视频产出约 1,200 条/);
+assert.match(html, /<strong>6,000\+<\/strong><span>四年累计视频内容<\/span>/);
+assert.match(html, /<strong>1,200\+<\/strong><span>2026 年 8 月起单月产出<\/span>/);
+assert.match(html, /class=["'][^"']*hero-resume-preview[^"']*["'][^>]*data-resume-open/);
+assert.match(html, /class=["'][^"']*hero-resume-download[^"']*["'][^>]*download=["']杨航健_AI视频项目负责人_简历_V2\.pdf["']/);
 
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+assert.match(css, /\.hero-resume-card/);
+assert.match(css, /\.hero-resume-actions/);
 assert.match(css, /assets\/hero\/hero-studio\.webp/);
 const heroPath = new URL("../assets/hero/hero-studio.webp", import.meta.url);
 assert.ok(existsSync(heroPath), "approved hero asset should exist");
