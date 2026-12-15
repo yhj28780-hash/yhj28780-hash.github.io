@@ -42,10 +42,17 @@ assert.match(content, /window\.DOUYIN_METRICS/);
 const sandbox = { window: {} };
 vm.runInNewContext(content, sandbox);
 const portfolioWorks = sandbox.window.PORTFOLIO_WORKS;
-assert.equal(portfolioWorks.length, 32);
-assert.equal(new Set(portfolioWorks.map((work) => work.id)).size, 32);
+assert.equal(portfolioWorks.length, 26);
+assert.equal(new Set(portfolioWorks.map((work) => work.id)).size, 26);
 const recreationWorks = portfolioWorks.filter((work) => work.category === "ai-recreation");
-assert.equal(recreationWorks.length, 11);
+assert.equal(recreationWorks.length, 5);
+assert.deepEqual(Array.from(recreationWorks, (work) => work.id), [
+  "ai-recreation-01",
+  "ai-recreation-02",
+  "ai-recreation-04",
+  "ai-recreation-05",
+  "ai-recreation-07",
+]);
 assert.ok(recreationWorks.every((work) => work.poster && work.video));
 assert.ok(recreationWorks.every((work) => !work.metrics && !work.clicks && !work.salesAmount));
 assert.equal(portfolioWorks.filter((work) => work.category === "real-shoot").length, 19);
@@ -107,17 +114,17 @@ for (const work of realShootWorks) {
 }
 for (const work of recreationWorks) {
   const posterPath = new URL(`../${work.poster}`, import.meta.url);
-  const videoPath = new URL(`../${work.video}`, import.meta.url);
   assert.ok(existsSync(posterPath), `${work.id} poster should exist`);
-  assert.ok(existsSync(videoPath), `${work.id} original-quality video should exist`);
-  assert.ok(statSync(videoPath).size > 20 * 1024 * 1024, `${work.id} should retain the supplied original file`);
+  assert.match(work.video, /^https:\/\/github\.com\/yhj28780-hash\/yhj28780-hash\.github\.io\/releases\/download\/portfolio-recreation-v2\/pair-\d{2}-recreation\.mp4$/);
 }
 const comparisons = sandbox.window.RECREATION_COMPARISONS;
 assert.equal(comparisons.length, 3);
+assert.deepEqual(Array.from(comparisons, (pair) => pair.id), ["compare-08", "compare-03", "compare-06"]);
 for (const pair of comparisons) {
-  for (const key of ["sourceVideo", "sourcePoster", "recreationVideo", "recreationPoster"]) {
-    assert.ok(existsSync(new URL(`../${pair[key]}`, import.meta.url)), `${pair.id} ${key} should exist`);
-  }
+  assert.ok(existsSync(new URL(`../${pair.sourcePoster}`, import.meta.url)), `${pair.id} sourcePoster should exist`);
+  assert.ok(existsSync(new URL(`../${pair.recreationPoster}`, import.meta.url)), `${pair.id} recreationPoster should exist`);
+  assert.match(pair.sourceVideo, /releases\/download\/portfolio-recreation-v2\/pair-\d{2}-source\.mp4$/);
+  assert.match(pair.recreationVideo, /releases\/download\/portfolio-recreation-v2\/pair-\d{2}-recreation\.mp4$/);
 }
 assert.match(html, /id=["']works-toggle["']/);
 assert.match(html, /id=["']compare-grid["']/);

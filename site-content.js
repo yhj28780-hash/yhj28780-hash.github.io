@@ -13,85 +13,24 @@ window.PORTFOLIO_CATEGORY_LABELS = {
   "ai-batch": "AI 批量作品",
 };
 
+const RECREATION_MEDIA_BASE = "https://github.com/yhj28780-hash/yhj28780-hash.github.io/releases/download/portfolio-recreation-v2";
+const RECREATION_MORE_IDS = [1, 2, 4, 5, 7];
+const RECREATION_MORE_WORKS = RECREATION_MORE_IDS.map((number, index) => {
+  const id = String(number).padStart(2, "0");
+  return {
+    id: `ai-recreation-${id}`,
+    title: `AI 真人复刻｜作品 ${id}`,
+    category: "ai-recreation",
+    summary: "按编号确认的 AI 真人复刻成片。更多作品区只展示复刻结果，不加入原始视频，也不附加未经核验的业务数据。",
+    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
+    poster: `assets/works/ai-recreation/recreation-${id}.webp`,
+    video: `${RECREATION_MEDIA_BASE}/pair-${id}-recreation.mp4`,
+    tone: ["rose", "jade", "sand", "slate", "cyan"][index],
+  };
+});
+
 window.PORTFOLIO_WORKS = [
-  {
-    id: "ai-recreation-01",
-    title: "AI 真人复刻｜作品 01",
-    category: "ai-recreation",
-    summary: "真人感人物、服装与镜头关系复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-01.webp",
-    video: "assets/works/ai-recreation/recreation-01.mp4",
-    tone: "rose",
-  },
-  {
-    id: "ai-recreation-02",
-    title: "AI 真人复刻｜作品 02",
-    category: "ai-recreation",
-    summary: "真人感人物、服装与镜头关系复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-02.webp",
-    video: "assets/works/ai-recreation/recreation-02.mp4",
-    tone: "jade",
-  },
-  {
-    id: "ai-recreation-03",
-    title: "AI 真人复刻｜作品 03",
-    category: "ai-recreation",
-    summary: "城市街景动作与镜头节奏复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-03.webp",
-    video: "assets/works/ai-recreation/recreation-03.mp4",
-    tone: "gold",
-  },
-  {
-    id: "ai-recreation-04", title: "AI 真人复刻｜作品 04", category: "ai-recreation",
-    summary: "真人感人物动作与服装展示复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-04.webp", video: "assets/works/ai-recreation/recreation-04.mp4", tone: "sand",
-  },
-  {
-    id: "ai-recreation-05", title: "AI 真人复刻｜作品 05", category: "ai-recreation",
-    summary: "真人感人物动作与服装展示复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-05.webp", video: "assets/works/ai-recreation/recreation-05.mp4", tone: "slate",
-  },
-  {
-    id: "ai-recreation-06", title: "AI 真人复刻｜作品 06", category: "ai-recreation",
-    summary: "真人感人物动作与服装展示复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-06.webp", video: "assets/works/ai-recreation/recreation-06.mp4", tone: "olive",
-  },
-  {
-    id: "ai-recreation-07", title: "AI 真人复刻｜作品 07", category: "ai-recreation",
-    summary: "人物表演、场景与动作节奏复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-07.webp", video: "assets/works/ai-recreation/recreation-07.mp4", tone: "cyan",
-  },
-  {
-    id: "ai-recreation-08", title: "AI 真人复刻｜作品 08", category: "ai-recreation",
-    summary: "真人感人物动作与服装展示复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-08.webp", video: "assets/works/ai-recreation/recreation-08.mp4", tone: "amber",
-  },
-  {
-    id: "ai-recreation-09", title: "AI 真人复刻｜作品 09", category: "ai-recreation",
-    summary: "真人感人物动作与服装展示复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-09.webp", video: "assets/works/ai-recreation/recreation-09.mp4", tone: "indigo",
-  },
-  {
-    id: "ai-recreation-10", title: "AI 真人复刻｜作品 10", category: "ai-recreation",
-    summary: "真人感人物动作与服装展示复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-10.webp", video: "assets/works/ai-recreation/recreation-10.mp4", tone: "rose",
-  },
-  {
-    id: "ai-recreation-11", title: "AI 真人复刻｜作品 11", category: "ai-recreation",
-    summary: "咖啡店外场景、人物动作与镜头关系复刻成片。此区域只展示作品，不附加未经核验的业务数据。",
-    role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
-    poster: "assets/works/ai-recreation/recreation-11.webp", video: "assets/works/ai-recreation/recreation-11.mp4", tone: "jade",
-  },
+  ...RECREATION_MORE_WORKS,
   {
     id: "real-shoot-01", title: "轻休闲连衣裙实拍｜X53X042", category: "real-shoot",
     summary: "极简风假两件 T 恤裙生活方式实拍，保留商品识别度与自然氛围。",
@@ -317,29 +256,14 @@ window.PORTFOLIO_WORKS = [
   ...REAL_SHOOT_GALLERY,
 ];
 
-window.RECREATION_COMPARISONS = [
-  {
-    id: "compare-01",
-    title: "城市街景复刻对比",
-    sourceVideo: "assets/works/ai-recreation/source-01.mp4",
-    sourcePoster: "assets/works/ai-recreation/source-01.webp",
-    recreationVideo: "assets/works/ai-recreation/recreation-03.mp4",
-    recreationPoster: "assets/works/ai-recreation/recreation-03.webp",
-  },
-  {
-    id: "compare-02",
-    title: "人物动作复刻对比",
-    sourceVideo: "assets/works/ai-recreation/source-02.mp4",
-    sourcePoster: "assets/works/ai-recreation/source-02.webp",
-    recreationVideo: "assets/works/ai-recreation/recreation-07.mp4",
-    recreationPoster: "assets/works/ai-recreation/recreation-07.webp",
-  },
-  {
-    id: "compare-03",
-    title: "咖啡店外场景复刻对比",
-    sourceVideo: "assets/works/ai-recreation/source-03.mp4",
-    sourcePoster: "assets/works/ai-recreation/source-03.webp",
-    recreationVideo: "assets/works/ai-recreation/recreation-11.mp4",
-    recreationPoster: "assets/works/ai-recreation/recreation-11.webp",
-  },
-];
+window.RECREATION_COMPARISONS = [8, 3, 6].map((number) => {
+  const id = String(number).padStart(2, "0");
+  return {
+    id: `compare-${id}`,
+    title: `真人复刻精准对比｜第 ${id} 组`,
+    sourceVideo: `${RECREATION_MEDIA_BASE}/pair-${id}-source.mp4`,
+    sourcePoster: `assets/works/ai-recreation/source-${id}.webp`,
+    recreationVideo: `${RECREATION_MEDIA_BASE}/pair-${id}-recreation.mp4`,
+    recreationPoster: `assets/works/ai-recreation/recreation-${id}.webp`,
+  };
+});
