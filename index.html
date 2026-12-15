@@ -98,17 +98,14 @@
               <small>Top 10 合计播放</small>
               <div class="case-kpis">
                 <span><b>8.58%</b>加权完播率</span>
-                <span><b>22</b>成交人数</span>
                 <span><b>¥6,411.66</b>成交金额</span>
                 <span><b>3,002</b>累计视频资产</span>
               </div>
               <div class="case-insight">
                 <p><b>48.12%</b><span>头部内容播放占比</span></p>
                 <i aria-hidden="true"><em style="--share:48.12%"></em></i>
-                <p><b>7.04%</b><span>对应成交金额占比</span></p>
-                <i aria-hidden="true"><em style="--share:7.04%"></em></i>
               </div>
-              <div class="dashboard-foot"><span><b>57.72 GB</b>视频资产规模</span><span><b>9 SKU</b>项目覆盖</span><span><b>30–200 条</b>单批次产能</span></div>
+              <div class="dashboard-foot"><span><b>30–200 条</b>单批次产能</span></div>
             </div>
           </div>
         </div>
@@ -119,23 +116,27 @@
           <div><p class="section-index">03 / AI RECREATION</p><h2 id="compare-title">参考与成片，直接对照</h2></div>
           <p>用原参考与 AI 成片直接对照，重点判断人物真实感、服装还原、动作节奏和镜头完成度。</p>
         </div>
-        <div class="compare-stage">
-          <button type="button" class="compare-panel" aria-label="查看原参考案例说明"><span>原参考</span><b aria-hidden="true">▶</b><em>参考拆解</em></button>
-          <button type="button" class="compare-panel compare-result" aria-label="查看 AI 复刻案例说明"><span>我的 AI 复刻</span><b aria-hidden="true">▶</b><em>生成与质检</em></button>
-          <p><span><strong>我的角色：</strong>参考拆解 / 提示词 / 生成 / 质检</span><span id="douyin-metric" hidden></span></p>
-        </div>
+        <div id="compare-grid" class="compare-grid" aria-live="polite"></div>
+        <p class="compare-note"><strong>我的角色：</strong>参考拆解 / 提示词 / 生成 / 质检。点击任一组后，可在同一个播放器内切换“原始视频”和“AI复刻视频”。</p>
       </section>
 
       <section id="works" class="section page-width reveal" aria-labelledby="works-title">
         <div class="section-heading">
           <div><p class="section-index">04 / SELECTED WORK</p><h2 id="works-title">少而强的代表作</h2></div>
-          <p>按真实感、完成度和岗位相关性筛选代表作；视频仅在点击后加载，兼顾国内手机访问速度。</p>
+          <p>只展示已经确认的视频与对应数据；视频仅在点击后加载，兼顾国内手机访问速度。</p>
         </div>
         <div class="work-filters" role="group" aria-label="作品分类">
           <button type="button" class="is-active" data-filter="ai-batch" aria-pressed="true">AI 批量作品</button>
           <button type="button" data-filter="ai-recreation" aria-pressed="false">AI 真人复刻</button>
           <button type="button" data-filter="real-shoot" aria-pressed="false">真人实拍</button>
         </div>
+        <section id="real-shoot-proof" class="real-shoot-proof" aria-labelledby="real-shoot-proof-title" hidden>
+          <div class="real-shoot-proof-heading">
+            <div><p class="eyebrow">VERIFIED QUARTERLY PERFORMANCE</p><h3 id="real-shoot-proof-title">真人实拍｜季度数据表现</h3></div>
+            <p>数据与作品画廊分开展示。以下 16 条记录保留原款号、季度、排名、曝光 UV（作为点击量）和销售额，不与下方 19 条新视频交叉绑定。</p>
+          </div>
+          <div id="real-shoot-metrics-grid" class="real-shoot-metrics-grid"></div>
+        </section>
         <div id="work-grid" class="work-grid" aria-live="polite"></div>
         <div class="works-actions">
           <button id="works-toggle" class="works-toggle" type="button" aria-expanded="false">查看更多作品</button>
@@ -192,6 +193,22 @@
         <div id="dialog-placeholder" class="dialog-placeholder"><span>PROJECT NOTE</span><strong>查看该案例的制作方法与职责说明</strong><small>入选视频接入后，这里将直接播放成片。</small></div>
       </div>
       <div class="dialog-copy"><p id="dialog-category" class="eyebrow"></p><h2 id="dialog-title"></h2><p id="dialog-summary"></p><dl id="dialog-details"></dl></div>
+    </dialog>
+
+    <dialog id="compare-dialog" class="work-dialog compare-dialog" aria-labelledby="compare-dialog-title">
+      <button type="button" class="dialog-close compare-dialog-close" aria-label="关闭对比播放">×</button>
+      <div class="dialog-media">
+        <video id="compare-video" controls playsinline preload="none"></video>
+      </div>
+      <div class="dialog-copy compare-dialog-copy">
+        <p class="eyebrow">AI RECREATION / ORIGINAL VS RECREATION</p>
+        <h2 id="compare-dialog-title">原始与复刻对比</h2>
+        <div class="compare-switch" role="group" aria-label="切换对比视频">
+          <button type="button" data-compare-mode="source" class="is-active">原始视频</button>
+          <button type="button" data-compare-mode="recreation">AI复刻视频</button>
+        </div>
+        <p>只加载当前选中的一条原片；切换时会停止并释放上一条视频。</p>
+      </div>
     </dialog>
   </body>
 </html>

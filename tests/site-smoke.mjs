@@ -1,0 +1,164 @@
+import { existsSync, readFileSync, statSync } from "node:fs";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+for (const id of [
+  "top",
+  "capabilities",
+  "featured-case",
+  "works",
+  "workflow",
+  "about",
+  "contact",
+]) {
+  assert.match(html, new RegExp(`id=["']${id}["']`));
+}
+
+assert.match(html, /从实拍到 AI，把视频生产做成稳定产能/);
+assert.match(html, /styles\.css/);
+assert.doesNotMatch(html, /hero-data\.css/);
+assert.ok(!existsSync(new URL("../hero-data.css", import.meta.url)), "legacy inline hero CSS should be removed");
+assert.ok(!existsSync(new URL("../assets/hero/hero-portal.webp", import.meta.url)), "legacy hero asset should be removed");
+assert.match(html, /site-content\.js/);
+assert.match(html, /script\.js/);
+
+const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+assert.match(css, /assets\/hero\/hero-studio\.webp/);
+const heroPath = new URL("../assets/hero/hero-studio.webp", import.meta.url);
+assert.ok(existsSync(heroPath), "approved hero asset should exist");
+if (existsSync(heroPath)) assert.ok(statSync(heroPath).size < 700_000);
+assert.match(css, /prefers-reduced-motion/);
+assert.match(css, /@media\s*\(max-width:\s*820px\)/);
+assert.match(css, /:focus-visible/);
+
+const content = readFileSync(new URL("../site-content.js", import.meta.url), "utf8");
+const script = readFileSync(new URL("../script.js", import.meta.url), "utf8");
+assert.match(content, /window\.PORTFOLIO_WORKS/);
+assert.match(content, /window\.DOUYIN_METRICS/);
+const sandbox = { window: {} };
+vm.runInNewContext(content, sandbox);
+const portfolioWorks = sandbox.window.PORTFOLIO_WORKS;
+assert.equal(portfolioWorks.length, 32);
+assert.equal(new Set(portfolioWorks.map((work) => work.id)).size, 32);
+const recreationWorks = portfolioWorks.filter((work) => work.category === "ai-recreation");
+assert.equal(recreationWorks.length, 11);
+assert.ok(recreationWorks.every((work) => work.poster && work.video));
+assert.ok(recreationWorks.every((work) => !work.metrics && !work.clicks && !work.salesAmount));
+assert.equal(portfolioWorks.filter((work) => work.category === "real-shoot").length, 19);
+const batchWorks = portfolioWorks.filter((work) => work.category === "ai-batch");
+assert.equal(batchWorks.length, 2);
+assert.deepEqual(Array.from(batchWorks, (work) => work.sku), ["C32E003", "D5ME004"]);
+assert.equal(batchWorks[0].plays, 12512);
+assert.equal(batchWorks[0].completionRate, "11.23%");
+assert.equal(batchWorks[0].salesAmount, 2158.66);
+assert.equal(batchWorks[1].salesCount, 5);
+assert.ok(batchWorks.every((work) => work.poster && work.video));
+assert.ok(batchWorks.every((work) => work.evidenceNote.includes("同款代表作品")));
+const realShootWorks = portfolioWorks.filter((work) => work.category === "real-shoot");
+assert.equal(new Set(realShootWorks.map((work) => work.sku)).size, 19);
+assert.ok(realShootWorks.every((work) => work.poster && work.video && !work.clicks && !work.salesAmount));
+const realShootMetrics = sandbox.window.REAL_SHOOT_METRICS;
+assert.equal(realShootMetrics.length, 16);
+assert.equal(new Set(realShootMetrics.map((work) => work.sku)).size, 10);
+assert.equal(realShootMetrics[0].clicks, 3033435);
+assert.equal(realShootMetrics[0].salesAmount, 417400.14);
+assert.equal(realShootMetrics[15].quarter, "Q3");
+assert.ok(realShootMetrics.every((work) => work.sku && work.quarter && work.rank && work.clicks && work.salesAmount));
+for (const work of batchWorks) {
+  if (!work.poster || !work.video) continue;
+  const posterPath = new URL(`../${work.poster}`, import.meta.url);
+  const videoPath = new URL(`../${work.video}`, import.meta.url);
+  assert.ok(existsSync(posterPath), `${work.id} poster should exist`);
+  assert.ok(existsSync(videoPath), `${work.id} video should exist`);
+  if (existsSync(posterPath)) {
+    const posterSize = statSync(posterPath).size;
+    assert.ok(posterSize > 0 && posterSize < 300_000, `${work.id} poster should be below 300 KB`);
+  }
+  if (existsSync(videoPath)) {
+    const videoSize = statSync(videoPath).size;
+    assert.ok(videoSize > 0 && videoSize < 25 * 1024 * 1024, `${work.id} video should be below 25 MB`);
+    const probe = spawnSync("ffprobe", [
+      "-v", "error",
+      "-select_streams", "v:0",
+      "-show_entries", "stream=codec_name,width",
+      "-show_entries", "format=duration",
+      "-of", "json",
+      fileURLToPath(videoPath),
+    ], { encoding: "utf8" });
+    assert.equal(probe.status, 0, `${work.id} should be readable by ffprobe: ${probe.stderr}`);
+    const metadata = JSON.parse(probe.stdout);
+    assert.equal(metadata.streams?.[0]?.codec_name, "h264", `${work.id} should use H.264`);
+    assert.ok(metadata.streams?.[0]?.width <= 720, `${work.id} should be no wider than 720 px`);
+    assert.ok(Number(metadata.format?.duration) > 0, `${work.id} should have a positive duration`);
+  }
+}
+for (const work of realShootWorks) {
+  assert.ok(existsSync(new URL(`../${work.poster}`, import.meta.url)), `${work.id} poster should exist`);
+  assert.ok(existsSync(new URL(`../${work.video}`, import.meta.url)), `${work.id} video should exist`);
+}
+for (const work of recreationWorks) {
+  const posterPath = new URL(`../${work.poster}`, import.meta.url);
+  const videoPath = new URL(`../${work.video}`, import.meta.url);
+  assert.ok(existsSync(posterPath), `${work.id} poster should exist`);
+  assert.ok(existsSync(videoPath), `${work.id} original-quality video should exist`);
+  assert.ok(statSync(videoPath).size > 20 * 1024 * 1024, `${work.id} should retain the supplied original file`);
+}
+const comparisons = sandbox.window.RECREATION_COMPARISONS;
+assert.equal(comparisons.length, 3);
+for (const pair of comparisons) {
+  for (const key of ["sourceVideo", "sourcePoster", "recreationVideo", "recreationPoster"]) {
+    assert.ok(existsSync(new URL(`../${pair[key]}`, import.meta.url)), `${pair.id} ${key} should exist`);
+  }
+}
+assert.match(html, /id=["']works-toggle["']/);
+assert.match(html, /id=["']compare-grid["']/);
+assert.match(html, /id=["']compare-dialog["']/);
+assert.match(html, /id=["']real-shoot-proof["']/);
+assert.match(html, /id=["']real-shoot-metrics-grid["']/);
+assert.match(script, /const INITIAL_VISIBLE_WORKS = 6/);
+assert.match(script, /expandedCategory/);
+assert.match(script, /selectedWorks\.slice\(0, INITIAL_VISIBLE_WORKS\)/);
+assert.match(script, /worksToggle\?\.addEventListener\(["']click["']/);
+assert.match(css, /\.works-toggle/);
+assert.match(script, /function renderWorks/);
+assert.match(script, /function renderRealShootMetrics/);
+assert.match(script, /function openWork/);
+assert.match(script, /function openComparison/);
+assert.match(script, /function switchComparison/);
+assert.match(script, /work-card--featured/);
+assert.match(script, /work-proof/);
+assert.match(css, /\.work-grid--batch/);
+assert.match(css, /\.work-grid--real/);
+assert.match(script, /work\.platform/);
+assert.match(script, /work\.publishedAt/);
+assert.match(script, /work\.evidenceNote/);
+assert.match(script, /preload\s*=\s*["']none["']/);
+assert.match(script, /matchMedia\(["']\(prefers-reduced-motion: reduce\)["']\)/);
+assert.match(script, /matchMedia\(["']\(max-width: 820px\)["']\)/);
+assert.match(script, /mobileMenuMedia\.addEventListener\(["']change["']/);
+assert.match(css, /hero-water, \.hero-particles \{ display: none; \}/);
+
+for (const value of ["204,764", "8.58%", "6,411.66", "48.12%"] ) {
+  assert.match(html, new RegExp(value.replace(".", "\\.")));
+}
+assert.doesNotMatch(html, /<b>22<\/b>成交人数/);
+assert.doesNotMatch(html, /对应成交金额占比/);
+assert.doesNotMatch(html, /<b>57\.72 GB<\/b>视频资产规模/);
+assert.doesNotMatch(html, /<b>9 SKU<\/b>项目覆盖/);
+
+assert.match(html, /杨航健｜AI 内容生产负责人/);
+assert.match(html, /https:\/\/yhj28780-hash\.github\.io\//);
+assert.match(html, /AI 内容生产负责人 \/ 项目主管/);
+assert.match(html, /通过招聘平台收到本页面，可直接在原会话联系我/);
+assert.match(html, /https:\/\/github\.com\/yhj28780-hash/);
+assert.doesNotMatch(html, /待补充|占位/);
+assert.doesNotMatch(content, /待补充|占位/);
+
+const notFound = readFileSync(new URL("../404.html", import.meta.url), "utf8");
+assert.match(notFound, /返回首页/);
+
+console.log("site smoke checks passed");
