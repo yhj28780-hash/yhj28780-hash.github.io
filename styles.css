@@ -394,6 +394,8 @@ img, video { display: block; max-width: 100%; }
 .real-shoot-metric-card > div p { margin: 0; }
 .real-shoot-metric-card b { display: block; font-size: 20px; line-height: 1; letter-spacing: -.035em; }
 .real-shoot-metric-card > div span { display: block; margin-top: 5px; color: #96a1a6; font-size: 8px; letter-spacing: .06em; }
+.data-provenance { margin: 20px 0 0; padding: 17px 0 0; border-top: 1px solid #313c41; color: #9faab0; font-size: 10px; line-height: 1.75; }
+.data-provenance strong { display: inline-block; margin-right: 8px; color: var(--mint); font-size: 9px; letter-spacing: .12em; }
 .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; min-height: 300px; }
 .work-grid--batch { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; min-height: 0; }
 .work-grid--real { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -481,11 +483,21 @@ img, video { display: block; max-width: 100%; }
 .profile-resume-link { display: inline-flex; margin-top: 20px; padding: 11px 16px; border-radius: 999px; background: var(--mint); color: var(--ink); font-size: 11px; font-weight: 800; }
 .profile-resume-link:hover { background: #8be1cf; }
 .experience-list { padding: 6px 0; }
-.experience-list article { padding: 0 0 28px 22px; border-left: 2px solid #6ac7b3; }
-.experience-list article:last-child { padding-bottom: 0; }
+.experience-list > article { padding: 0 0 28px 22px; border-left: 2px solid #6ac7b3; }
+.experience-list > article:last-of-type { padding-bottom: 0; }
 .experience-label { margin: 0 0 7px; color: var(--mint-dark); font-size: 10px; letter-spacing: .12em; }
 .experience-list h3 { margin: 0 0 8px; font-size: 22px; }
-.experience-list article > p:last-child { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.experience-list > article > p:last-child { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.career-timeline { margin-top: 32px; padding: 24px; border: 1px solid #d5dad6; border-radius: 16px; background: rgba(255,255,255,.72); }
+.career-heading { padding-bottom: 18px; border-bottom: 1px solid #d8ddda; }
+.career-heading .eyebrow { margin: 0 0 8px; color: var(--mint-dark); }
+.career-heading h3 { max-width: 720px; margin: 0 0 8px; font-size: clamp(22px,3vw,31px); line-height: 1.18; letter-spacing: -.025em; }
+.career-heading > p:last-child { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.career-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+.career-steps article { padding: 20px; border: 1px solid #d5dad6; border-radius: 12px; background: var(--white); }
+.career-steps time { color: var(--mint-dark); font-size: 10px; font-weight: 800; letter-spacing: .09em; }
+.career-steps h4 { margin: 10px 0 9px; font-size: 18px; line-height: 1.35; }
+.career-steps p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
 
 .contact-section { padding: 82px 0 26px; background: var(--ink); color: var(--white); }
 .contact-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
@@ -501,6 +513,10 @@ img, video { display: block; max-width: 100%; }
 .wechat-qr-trigger { display: block; width: 160px; max-width: 100%; margin-inline: auto; padding: 8px; border: 1px solid #394348; border-radius: 12px; background: #fff; cursor: zoom-in; }
 .wechat-qr-trigger img { width: 100%; height: auto; border-radius: 8px; }
 .contact-status { padding-top: 14px; border-top: 1px solid #394348; }
+.contact-phone { display: grid !important; grid-template-columns: 1fr auto; align-items: center; gap: 14px; min-height: 50px; margin: 0 0 10px; padding: 11px 14px !important; border: 1px solid #394348; background: transparent !important; color: var(--white) !important; }
+.contact-phone span { color: #aab4b9; font-size: 9px; letter-spacing: .08em; }
+.contact-phone strong { margin: 0; color: var(--mint); font-size: 15px; letter-spacing: .03em; }
+.contact-phone:hover { border-color: var(--mint); background: rgba(116,214,193,.08) !important; }
 .contact-secondary-link { background: transparent !important; color: var(--mint) !important; padding-inline: 0 !important; }
 .contact-secondary-link:hover { color: #a4eadc !important; }
 .wechat-dialog { width: min(520px, calc(100vw - 32px)); max-height: 92svh; padding: 18px; border: 1px solid #394348; border-radius: 20px; background: var(--ink); color: var(--white); overflow: auto; box-shadow: 0 30px 90px rgba(0,0,0,.55); }
@@ -626,6 +642,8 @@ body.resume-preview-open { overflow: hidden; }
   .section-heading { grid-template-columns: 1fr; gap: 16px; }
   .capability-grid, .work-grid, .work-grid--batch, .work-grid--real { grid-template-columns: 1fr; }
   .real-shoot-proof-heading { grid-template-columns: 1fr; }
+  .career-steps { grid-template-columns: 1fr; }
+  .contact-phone { min-height: 44px; }
   .works-toggle { width: 100%; }
   .capability-card { min-height: 220px; }
   .compare-panel { min-height: 340px; }
