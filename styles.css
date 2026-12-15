@@ -497,6 +497,21 @@ img, video { display: block; max-width: 100%; }
 .contact-card p { margin: 8px 0 20px; color: #aab4b9; font-size: 11px; line-height: 1.6; }
 .contact-card a { display: inline-flex; padding: 10px 14px; border-radius: 999px; background: var(--mint); color: var(--ink); font-size: 11px; font-weight: 800; }
 .contact-card a:hover { background: #8be1cf; }
+.contact-card--wechat { width: min(390px, 100%); }
+.wechat-qr-trigger { display: block; width: 100%; padding: 10px; border: 1px solid #394348; border-radius: 14px; background: #fff; cursor: zoom-in; }
+.wechat-qr-trigger img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 54%; border-radius: 9px; }
+.contact-status { padding-top: 14px; border-top: 1px solid #394348; }
+.contact-secondary-link { background: transparent !important; color: var(--mint) !important; padding-inline: 0 !important; }
+.contact-secondary-link:hover { color: #a4eadc !important; }
+.wechat-dialog { width: min(520px, calc(100vw - 32px)); max-height: 92svh; padding: 18px; border: 1px solid #394348; border-radius: 20px; background: var(--ink); color: var(--white); overflow: auto; box-shadow: 0 30px 90px rgba(0,0,0,.55); }
+.wechat-dialog::backdrop { background: rgba(3,8,10,.84); backdrop-filter: blur(8px); }
+.wechat-dialog > img { width: 100%; max-height: 72svh; object-fit: contain; border-radius: 14px; background: #fff; }
+.wechat-dialog-copy { padding: 2px 48px 14px 2px; }
+.wechat-dialog-copy .eyebrow { margin: 0; }
+.wechat-dialog-copy h2 { margin: 7px 0 2px; font-size: 25px; }
+.wechat-dialog-copy p:last-child { margin: 0; color: #aab4b9; font-size: 12px; }
+.wechat-dialog-close { position: absolute; z-index: 2; top: 14px; right: 14px; width: 40px; height: 40px; border: 1px solid #465158; border-radius: 50%; background: #171d21; color: #fff; cursor: pointer; font-size: 24px; }
+.wechat-dialog-close:hover { border-color: var(--mint); }
 .footer-bottom { display: flex; justify-content: space-between; margin-top: 70px; padding-top: 20px; border-top: 1px solid #323a3e; color: #8f9a9f; font-size: 11px; }
 .footer-bottom a { color: var(--white); }
 
@@ -649,6 +664,9 @@ body.resume-preview-open { overflow: hidden; }
   .workflow-list li:nth-child(2n)::after { display: none; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-card { width: auto; }
+  .wechat-dialog { width: calc(100vw - 20px); max-height: calc(100svh - 20px); padding: 12px; border-radius: 16px; }
+  .wechat-dialog-copy { padding: 4px 44px 12px 4px; }
+  .wechat-dialog > img { max-height: 76svh; }
   .footer-bottom { flex-direction: column; gap: 12px; }
   .dialog-copy dl { grid-template-columns: 1fr; }
 }

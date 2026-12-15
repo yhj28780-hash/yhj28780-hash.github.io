@@ -47,7 +47,7 @@
           <p class="hero-lead">具备实拍执行、AI 真人复刻与批量内容交付经验。既能负责项目、流程和质量，也能深入一线完成关键制作。</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#featured-case">查看精选案例</a>
-            <a class="button button-secondary" href="#works">我的作品</a>
+            <a class="button button-secondary" href="#works" data-track="works_view">我的作品</a>
           </div>
           <article class="hero-resume-card" aria-label="杨航健个人简历简介">
             <div class="hero-resume-copy">
@@ -56,8 +56,8 @@
               <p>独立负责服装全品类的抖音、电商主图、真人实拍与 AI 视频内容产出；四年累计完成 6,000+ 条视频，2026 年 8 月起单人单月各类视频产出约 1,200 条。</p>
             </div>
             <div class="hero-resume-actions">
-              <a class="hero-resume-preview" href="assets/resume/yang-hangjian-ai-video-resume-v2.pdf" data-resume-open>预览完整简历</a>
-              <a class="hero-resume-download" href="assets/resume/yang-hangjian-ai-video-resume-v2.pdf" download="杨航健_AI视频项目负责人_简历_V2.pdf">下载 PDF</a>
+              <a class="hero-resume-preview" href="assets/resume/yang-hangjian-ai-video-resume-v2.pdf" data-resume-open data-track="resume_preview">预览完整简历</a>
+              <a class="hero-resume-download" href="assets/resume/yang-hangjian-ai-video-resume-v2.pdf" download="杨航健_AI视频项目负责人_简历_V2.pdf" data-track="resume_download">下载 PDF</a>
             </div>
           </article>
         </div>
@@ -192,12 +192,16 @@
 
     <footer id="contact" class="contact-section" aria-labelledby="contact-title">
       <div class="page-width contact-grid">
-        <div><p class="eyebrow">CONTACT / OPPORTUNITY</p><h2 id="contact-title">聊聊岗位，或下一个内容项目</h2><p>求职方向：AI 内容生产负责人 / 项目主管；亦接受高级 AI 视频执行岗位。通过招聘平台收到本页面，可直接在原会话联系我。</p></div>
-        <div class="contact-card">
-          <span>PUBLIC PROFILE</span>
-          <strong>杨航健</strong>
-          <p>AI 内容生产 · 真人复刻 · 批量视频交付</p>
-          <a href="https://github.com/yhj28780-hash" target="_blank" rel="noreferrer">查看 GitHub 主页 ↗</a>
+        <div><p class="eyebrow">CONTACT / OPPORTUNITY</p><h2 id="contact-title">聊聊岗位，或下一个内容项目</h2><p>求职方向：AI 内容生产负责人 / 项目主管；亦接受高级 AI 视频执行岗位。可直接扫码添加微信，沟通岗位或内容项目。</p></div>
+        <div class="contact-card contact-card--wechat">
+          <span>WECHAT / DIRECT CONTACT</span>
+          <strong>扫码添加微信</strong>
+          <p>沟通岗位或内容项目</p>
+          <button class="wechat-qr-trigger" type="button" data-wechat-open data-track="wechat_qr_open" aria-label="放大查看杨航健的微信二维码">
+            <img src="assets/contact/wechat-yang-hangjian.jpg" alt="杨航健的微信二维码，扫码添加好友" width="960" height="1230">
+          </button>
+          <p class="contact-status">杭州｜AI 视频项目负责人 + 摄像师｜2027 年 1 月可到岗</p>
+          <a class="contact-secondary-link" href="https://github.com/yhj28780-hash" target="_blank" rel="noreferrer">GitHub 公开主页 →</a>
         </div>
       </div>
       <div class="page-width footer-bottom"><span>杨航健 · AI 内容生产与视频交付</span><a href="#top">回到顶部 ↑</a></div>
@@ -212,7 +216,7 @@
           </div>
           <div class="resume-dialog-actions">
             <a class="resume-open-link" href="assets/resume/yang-hangjian-ai-video-resume-v2.pdf" target="_blank" rel="noreferrer">新窗口预览</a>
-            <a class="resume-download-link" href="assets/resume/yang-hangjian-ai-video-resume-v2.pdf" download="杨航健_AI视频项目负责人_简历_V2.pdf">下载 PDF</a>
+            <a class="resume-download-link" href="assets/resume/yang-hangjian-ai-video-resume-v2.pdf" download="杨航健_AI视频项目负责人_简历_V2.pdf" data-track="resume_download">下载 PDF</a>
             <button class="resume-dialog-close" type="button" aria-label="关闭个人简历预览">×</button>
           </div>
         </header>
@@ -226,6 +230,16 @@
           </object>
         </div>
       </div>
+    </dialog>
+
+    <dialog id="wechat-dialog" class="wechat-dialog" aria-labelledby="wechat-dialog-title">
+      <button class="wechat-dialog-close" type="button" aria-label="关闭微信二维码">&times;</button>
+      <div class="wechat-dialog-copy">
+        <p class="eyebrow">WECHAT / DIRECT CONTACT</p>
+        <h2 id="wechat-dialog-title">扫码添加微信</h2>
+        <p>沟通岗位或内容项目</p>
+      </div>
+      <img src="assets/contact/wechat-yang-hangjian.jpg" alt="杨航健的微信二维码大图" width="960" height="1230">
     </dialog>
 
     <dialog id="work-dialog" class="work-dialog" aria-labelledby="dialog-title">

@@ -29,6 +29,9 @@ const siteNav = document.querySelector("#site-nav");
 const resumeTriggers = [...document.querySelectorAll("[data-resume-open]")];
 const resumeDialog = document.querySelector("#resume-dialog");
 const resumeDialogClose = document.querySelector(".resume-dialog-close");
+const wechatDialog = document.querySelector("#wechat-dialog");
+const wechatOpeners = [...document.querySelectorAll("[data-wechat-open]")];
+const wechatDialogClose = document.querySelector(".wechat-dialog-close");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobileMenuMedia = window.matchMedia("(max-width: 820px)");
 const INITIAL_VISIBLE_WORKS = 6;
@@ -36,6 +39,7 @@ let activeCategory = "real-shoot";
 let expandedCategory = null;
 let activeComparison = null;
 let lastResumeTrigger = null;
+let lastWechatTrigger = null;
 
 function createWorkCard(work, index) {
   const button = document.createElement("button");
@@ -364,6 +368,29 @@ resumeDialog?.addEventListener("close", () => {
   document.body.classList.remove("resume-preview-open");
   lastResumeTrigger?.focus();
 });
+
+function openWechatDialog(event) {
+  event?.preventDefault();
+  if (!wechatDialog) return;
+  lastWechatTrigger = event?.currentTarget || null;
+  closeMobileMenu();
+  if (typeof wechatDialog.showModal === "function") wechatDialog.showModal();
+  else wechatDialog.setAttribute("open", "");
+  wechatDialogClose?.focus();
+}
+
+function closeWechatDialog() {
+  if (!wechatDialog) return;
+  if (typeof wechatDialog.close === "function" && wechatDialog.open) wechatDialog.close();
+  else wechatDialog.removeAttribute("open");
+}
+
+wechatOpeners.forEach((opener) => opener.addEventListener("click", openWechatDialog));
+wechatDialogClose?.addEventListener("click", closeWechatDialog);
+wechatDialog?.addEventListener("click", (event) => {
+  if (event.target === wechatDialog) closeWechatDialog();
+});
+wechatDialog?.addEventListener("close", () => lastWechatTrigger?.focus());
 
 menuToggle?.addEventListener("click", () => {
   const open = menuToggle.getAttribute("aria-expanded") === "true";
