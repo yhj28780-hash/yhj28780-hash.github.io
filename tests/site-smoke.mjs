@@ -187,4 +187,12 @@ assert.doesNotMatch(content, /待补充|占位/);
 const notFound = readFileSync(new URL("../404.html", import.meta.url), "utf8");
 assert.match(notFound, /返回首页/);
 
+assert.match(script, /function openResumePreview/);
+assert.match(script, /function closeResumePreview/);
+assert.match(script, /resumeDialog\.showModal\(\)/);
+assert.match(script, /resume-preview-open/);
+assert.match(script, /lastResumeTrigger\?\.focus\(\)/);
+assert.match(script, /resumeDialog\?\.addEventListener\(["']click["']/);
+assert.match(script, /resumeDialog\?\.addEventListener\(["']close["']/);
+
 console.log("site smoke checks passed");

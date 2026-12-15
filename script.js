@@ -26,12 +26,16 @@ const compareVideo = document.querySelector("#compare-video");
 const compareModeButtons = [...document.querySelectorAll("[data-compare-mode]")];
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
+const resumeTriggers = [...document.querySelectorAll("[data-resume-open]")];
+const resumeDialog = document.querySelector("#resume-dialog");
+const resumeDialogClose = document.querySelector(".resume-dialog-close");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobileMenuMedia = window.matchMedia("(max-width: 820px)");
 const INITIAL_VISIBLE_WORKS = 6;
 let activeCategory = "ai-batch";
 let expandedCategory = null;
 let activeComparison = null;
+let lastResumeTrigger = null;
 
 function createWorkCard(work, index) {
   const button = document.createElement("button");
@@ -331,6 +335,35 @@ function closeMobileMenu() {
   siteNav?.classList.remove("is-open");
   document.body.classList.remove("menu-open");
 }
+
+function openResumePreview(trigger) {
+  if (!resumeDialog?.showModal) return false;
+  lastResumeTrigger = trigger;
+  closeMobileMenu();
+  document.body.classList.add("resume-preview-open");
+  resumeDialog.showModal();
+  resumeDialogClose?.focus();
+  return true;
+}
+
+function closeResumePreview() {
+  if (resumeDialog?.open) resumeDialog.close();
+}
+
+resumeTriggers.forEach((trigger) => {
+  trigger.addEventListener("click", (event) => {
+    if (openResumePreview(trigger)) event.preventDefault();
+  });
+});
+
+resumeDialogClose?.addEventListener("click", closeResumePreview);
+resumeDialog?.addEventListener("click", (event) => {
+  if (event.target === resumeDialog) closeResumePreview();
+});
+resumeDialog?.addEventListener("close", () => {
+  document.body.classList.remove("resume-preview-open");
+  lastResumeTrigger?.focus();
+});
 
 menuToggle?.addEventListener("click", () => {
   const open = menuToggle.getAttribute("aria-expanded") === "true";
