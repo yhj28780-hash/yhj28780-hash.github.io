@@ -108,8 +108,7 @@ const robots = readFileSync(new URL("../robots.txt", import.meta.url), "utf8");
 const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
 assert.match(robots, /Sitemap: https:\/\/yanghangjian\.top\/sitemap\.xml/);
 assert.match(sitemap, /<loc>https:\/\/yanghangjian\.top\/<\/loc>/);
-const cname = readFileSync(new URL("../CNAME", import.meta.url), "utf8").trim();
-assert.equal(cname, "yanghangjian.top");
+assert.ok(!existsSync(new URL("../CNAME", import.meta.url)), "CNAME must wait for active DNS");
 
 const content = readFileSync(new URL("../site-content.js", import.meta.url), "utf8");
 const script = readFileSync(new URL("../script.js", import.meta.url), "utf8");
