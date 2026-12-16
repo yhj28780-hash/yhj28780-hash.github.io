@@ -32,134 +32,6 @@ const RECREATION_MORE_WORKS = RECREATION_MORE_IDS.map((number, index) => {
 window.PORTFOLIO_WORKS = [
   ...RECREATION_MORE_WORKS,
   {
-    id: "real-shoot-01", title: "轻休闲连衣裙实拍｜X53X042", category: "real-shoot",
-    summary: "极简风假两件 T 恤裙生活方式实拍，保留商品识别度与自然氛围。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "3,033,435 点击 · ¥417,400.14 销售额",
-    sku: "X53X042", platform: "唯品会", quarter: "Q2", rank: 4, clicks: 3033435, salesAmount: 417400.14,
-    resultTag: "Q2 销售 TOP 4", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/x53x042.webp", video: "assets/works/real-shoot/x53x042.mp4", tone: "jade",
-  },
-  {
-    id: "real-shoot-02", title: "亚麻通勤套装实拍｜X64E005", category: "real-shoot",
-    summary: "蓝韵亚麻衬衫与阔腿裤套装生活方式实拍，突出面料与整体搭配。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "1,664,700 点击 · ¥399,114.84 销售额",
-    sku: "X64E005", platform: "唯品会", quarter: "Q2", rank: 5, clicks: 1664700, salesAmount: 399114.84,
-    resultTag: "Q2 销售 TOP 5", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/x64e005.webp", video: "assets/works/real-shoot/x64e005.mp4", tone: "slate",
-  },
-  {
-    id: "real-shoot-03", title: "Polo 针织上衣实拍｜X59X004", category: "real-shoot",
-    summary: "甜美 Polo 领针织上衣生活方式实拍，突出减龄气质与穿搭状态。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "3,540,256 点击 · ¥365,598.30 销售额",
-    sku: "X59X004", platform: "唯品会", quarter: "Q2", rank: 7, clicks: 3540256, salesAmount: 365598.30,
-    resultTag: "Q2 销售 TOP 7", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/x59x004.webp", video: "assets/works/real-shoot/x59x004.mp4", tone: "rose",
-  },
-  {
-    id: "real-shoot-04", title: "法式系带连衣裙实拍｜X63X008", category: "real-shoot",
-    summary: "法式复古纯色系带连衣裙实拍，以户外场景呈现版型与行走状态。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "3,011,500 点击 · ¥347,481.18 销售额",
-    sku: "X63X008", platform: "唯品会", quarter: "Q2", rank: 8, clicks: 3011500, salesAmount: 347481.18,
-    resultTag: "Q2 销售 TOP 8", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/x63x008.webp", video: "assets/works/real-shoot/x63x008.mp4", tone: "gold",
-  },
-  {
-    id: "real-shoot-05", title: "新中式套装实拍｜X64E011", category: "real-shoot",
-    summary: "旗袍绣花上衣与缎面鱼尾裙套装实拍，突出东方氛围与材质质感。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "1,836,551 点击 · ¥275,238.27 销售额",
-    sku: "X64E011", platform: "唯品会", quarter: "Q2", rank: 11, clicks: 1836551, salesAmount: 275238.27,
-    resultTag: "Q2 销售 TOP 11", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/x64e011.webp", video: "assets/works/real-shoot/x64e011.mp4", tone: "indigo",
-  },
-  {
-    id: "real-shoot-06", title: "碎花外套实拍｜X55E011", category: "real-shoot",
-    summary: "莫奈花园碎花外套实拍，以轻松户外氛围呈现配色与宽松版型。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "1,685,550 点击 · ¥255,972.50 销售额",
-    sku: "X55E011", platform: "唯品会", quarter: "Q2", rank: 14, clicks: 1685550, salesAmount: 255972.50,
-    resultTag: "Q2 销售 TOP 14", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/x55e011.webp", video: "assets/works/real-shoot/x55e011.mp4", tone: "cyan",
-  },
-  {
-    id: "real-shoot-07", title: "绣花衬衫实拍｜X51L016", category: "real-shoot",
-    summary: "重工绣花收腰衬衫实拍，兼顾细节展示、人物状态与画面节奏。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "1,502,019 点击 · ¥239,355.84 销售额",
-    sku: "X51L016", platform: "唯品会", quarter: "Q2", rank: 16, clicks: 1502019, salesAmount: 239355.84,
-    resultTag: "Q2 销售 TOP 16", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/x51l016.webp", video: "assets/works/real-shoot/x51l016.mp4", tone: "amber",
-  },
-  {
-    id: "real-shoot-08", title: "轻薄户外外套实拍｜X55B003", category: "real-shoot",
-    summary: "轻薄短款遮阳外套实拍，以户外生活方式呈现廓形与大口袋设计。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "1,617,140 点击 · ¥235,970.84 销售额",
-    sku: "X55B003", platform: "唯品会", quarter: "Q2", rank: 17, clicks: 1617140, salesAmount: 235970.84,
-    resultTag: "Q2 销售 TOP 17", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/x55b003.webp", video: "assets/works/real-shoot/x55b003.mp4", tone: "olive",
-  },
-  {
-    id: "real-shoot-09", title: "赫本风小黑裙实拍｜X53Z022", category: "real-shoot",
-    summary: "法式小黑裙氛围实拍，突出珍珠点缀、裙装轮廓与优雅人物状态。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "1,727,705 点击 · ¥218,804.55 销售额",
-    sku: "X53Z022", platform: "唯品会", quarter: "Q2", rank: 20, clicks: 1727705, salesAmount: 218804.55,
-    resultTag: "Q2 销售 TOP 20", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/x53z022.webp", video: "assets/works/real-shoot/x53z022.mp4", tone: "sand",
-  },
-  {
-    id: "real-shoot-10", title: "轻休闲连衣裙实拍｜X53X042", category: "real-shoot",
-    summary: "同款作品在 Q3 的销售表现，保留季度原始排名粒度。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "1,548,807 点击 · ¥162,645.06 销售额",
-    sku: "X53X042", platform: "唯品会", quarter: "Q3", rank: 3, clicks: 1548807, salesAmount: 162645.06,
-    resultTag: "Q3 销售 TOP 3", evidenceNote: "同款不同季度数据独立展示；视频为对应款号合格实拍。",
-    poster: "assets/works/real-shoot/x53x042.webp", video: "assets/works/real-shoot/x53x042.mp4", tone: "jade",
-  },
-  {
-    id: "real-shoot-11", title: "Polo 针织上衣实拍｜X59X004", category: "real-shoot",
-    summary: "同款作品在 Q3 的销售表现，保留季度原始排名粒度。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "1,677,918 点击 · ¥143,078.68 销售额",
-    sku: "X59X004", platform: "唯品会", quarter: "Q3", rank: 5, clicks: 1677918, salesAmount: 143078.68,
-    resultTag: "Q3 销售 TOP 5", evidenceNote: "同款不同季度数据独立展示；视频为对应款号合格实拍。",
-    poster: "assets/works/real-shoot/x59x004.webp", video: "assets/works/real-shoot/x59x004.mp4", tone: "rose",
-  },
-  {
-    id: "real-shoot-12", title: "运动休闲三件套实拍｜C64Z019", category: "real-shoot",
-    summary: "多巴胺运动休闲三件套生活方式实拍，突出成套穿搭与动态展示。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "570,731 点击 · ¥111,879.56 销售额",
-    sku: "C64Z019", platform: "唯品会", quarter: "Q3", rank: 10, clicks: 570731, salesAmount: 111879.56,
-    resultTag: "Q3 销售 TOP 10", evidenceNote: "抽帧核验：真人女装生活方式/户外展示，未见对镜讲解。",
-    poster: "assets/works/real-shoot/c64z019.webp", video: "assets/works/real-shoot/c64z019.mp4", tone: "cyan",
-  },
-  {
-    id: "real-shoot-13", title: "亚麻通勤套装实拍｜X64E005", category: "real-shoot",
-    summary: "同款作品在 Q3 的销售表现，保留季度原始排名粒度。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "637,120 点击 · ¥110,019.78 销售额",
-    sku: "X64E005", platform: "唯品会", quarter: "Q3", rank: 13, clicks: 637120, salesAmount: 110019.78,
-    resultTag: "Q3 销售 TOP 13", evidenceNote: "同款不同季度数据独立展示；视频为对应款号合格实拍。",
-    poster: "assets/works/real-shoot/x64e005.webp", video: "assets/works/real-shoot/x64e005.mp4", tone: "slate",
-  },
-  {
-    id: "real-shoot-14", title: "赫本风小黑裙实拍｜X53Z022", category: "real-shoot",
-    summary: "同款作品在 Q3 的销售表现，保留季度原始排名粒度。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "905,423 点击 · ¥107,233.95 销售额",
-    sku: "X53Z022", platform: "唯品会", quarter: "Q3", rank: 15, clicks: 905423, salesAmount: 107233.95,
-    resultTag: "Q3 销售 TOP 15", evidenceNote: "同款不同季度数据独立展示；视频为对应款号合格实拍。",
-    poster: "assets/works/real-shoot/x53z022.webp", video: "assets/works/real-shoot/x53z022.mp4", tone: "sand",
-  },
-  {
-    id: "real-shoot-15", title: "绣花衬衫实拍｜X51L016", category: "real-shoot",
-    summary: "同款作品在 Q3 的销售表现，保留季度原始排名粒度。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "822,010 点击 · ¥97,641.32 销售额",
-    sku: "X51L016", platform: "唯品会", quarter: "Q3", rank: 19, clicks: 822010, salesAmount: 97641.32,
-    resultTag: "Q3 销售 TOP 19", evidenceNote: "同款不同季度数据独立展示；视频为对应款号合格实拍。",
-    poster: "assets/works/real-shoot/x51l016.webp", video: "assets/works/real-shoot/x51l016.mp4", tone: "amber",
-  },
-  {
-    id: "real-shoot-16", title: "法式系带连衣裙实拍｜X63X008", category: "real-shoot",
-    summary: "同款作品在 Q3 的销售表现，保留季度原始排名粒度。",
-    role: "真人实拍 / 氛围场景 / 非口播成片", metrics: "1,031,096 点击 · ¥96,950.98 销售额",
-    sku: "X63X008", platform: "唯品会", quarter: "Q3", rank: 20, clicks: 1031096, salesAmount: 96950.98,
-    resultTag: "Q3 销售 TOP 20", evidenceNote: "同款不同季度数据独立展示；视频为对应款号合格实拍。",
-    poster: "assets/works/real-shoot/x63x008.webp", video: "assets/works/real-shoot/x63x008.mp4", tone: "gold",
-  },
-  {
     id: "ai-batch-01",
     title: "强成交代表｜C32E003",
     category: "ai-batch",
@@ -201,18 +73,26 @@ window.PORTFOLIO_WORKS = [
   },
 ];
 
-window.REAL_SHOOT_METRICS = window.PORTFOLIO_WORKS
-  .filter((work) => work.category === "real-shoot")
-  .map((work) => ({
-    id: work.id,
-    title: work.title,
-    sku: work.sku,
-    platform: work.platform,
-    quarter: work.quarter,
-    rank: work.rank,
-    clicks: work.clicks,
-    salesAmount: work.salesAmount,
-  }));
+const REAL_SHOOT_METRICS = [
+  { id: "real-shoot-metric-01", title: "X53X042 销售数据", sku: "X53X042", platform: "唯品会", quarter: "Q2", rank: 4, clicks: 3033435, salesAmount: 417400.14 },
+  { id: "real-shoot-metric-02", title: "X64E005 销售数据", sku: "X64E005", platform: "唯品会", quarter: "Q2", rank: 5, clicks: 1664700, salesAmount: 399114.84 },
+  { id: "real-shoot-metric-03", title: "X59X004 销售数据", sku: "X59X004", platform: "唯品会", quarter: "Q2", rank: 7, clicks: 3540256, salesAmount: 365598.3 },
+  { id: "real-shoot-metric-04", title: "X63X008 销售数据", sku: "X63X008", platform: "唯品会", quarter: "Q2", rank: 8, clicks: 3011500, salesAmount: 347481.18 },
+  { id: "real-shoot-metric-05", title: "X64E011 销售数据", sku: "X64E011", platform: "唯品会", quarter: "Q2", rank: 11, clicks: 1836551, salesAmount: 275238.27 },
+  { id: "real-shoot-metric-06", title: "X55E011 销售数据", sku: "X55E011", platform: "唯品会", quarter: "Q2", rank: 14, clicks: 1685550, salesAmount: 255972.5 },
+  { id: "real-shoot-metric-07", title: "X51L016 销售数据", sku: "X51L016", platform: "唯品会", quarter: "Q2", rank: 16, clicks: 1502019, salesAmount: 239355.84 },
+  { id: "real-shoot-metric-08", title: "X55B003 销售数据", sku: "X55B003", platform: "唯品会", quarter: "Q2", rank: 17, clicks: 1617140, salesAmount: 235970.84 },
+  { id: "real-shoot-metric-09", title: "X53Z022 销售数据", sku: "X53Z022", platform: "唯品会", quarter: "Q2", rank: 20, clicks: 1727705, salesAmount: 218804.55 },
+  { id: "real-shoot-metric-10", title: "X53X042 销售数据", sku: "X53X042", platform: "唯品会", quarter: "Q3", rank: 3, clicks: 1548807, salesAmount: 162645.06 },
+  { id: "real-shoot-metric-11", title: "X59X004 销售数据", sku: "X59X004", platform: "唯品会", quarter: "Q3", rank: 5, clicks: 1677918, salesAmount: 143078.68 },
+  { id: "real-shoot-metric-12", title: "C64Z019 销售数据", sku: "C64Z019", platform: "唯品会", quarter: "Q3", rank: 10, clicks: 570731, salesAmount: 111879.56 },
+  { id: "real-shoot-metric-13", title: "X64E005 销售数据", sku: "X64E005", platform: "唯品会", quarter: "Q3", rank: 13, clicks: 637120, salesAmount: 110019.78 },
+  { id: "real-shoot-metric-14", title: "X53Z022 销售数据", sku: "X53Z022", platform: "唯品会", quarter: "Q3", rank: 15, clicks: 905423, salesAmount: 107233.95 },
+  { id: "real-shoot-metric-15", title: "X51L016 销售数据", sku: "X51L016", platform: "唯品会", quarter: "Q3", rank: 19, clicks: 822010, salesAmount: 97641.32 },
+  { id: "real-shoot-metric-16", title: "X63X008 销售数据", sku: "X63X008", platform: "唯品会", quarter: "Q3", rank: 20, clicks: 1031096, salesAmount: 96950.98 },
+];
+
+window.REAL_SHOOT_METRICS = REAL_SHOOT_METRICS;
 
 const REAL_SHOOT_GALLERY_FILES = [
   "X69X014", "Q64Z002", "Q65E004", "Q65Z002",
@@ -252,7 +132,7 @@ const REAL_SHOOT_GALLERY = REAL_SHOOT_GALLERY_FILES.map((fileSku, index) => {
 });
 
 window.PORTFOLIO_WORKS = [
-  ...window.PORTFOLIO_WORKS.filter((work) => work.category !== "real-shoot"),
+  ...window.PORTFOLIO_WORKS,
   ...REAL_SHOOT_GALLERY,
 ];
 
