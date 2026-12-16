@@ -1,1 +1,7 @@
 .worktrees/
+
+# Portfolio videos are served from Aliyun OSS, not GitHub Pages.
+assets/works/**/*.mp4
+assets/works/**/*.mov
+assets/works/**/*.webm
+assets/works/**/*.m4v
