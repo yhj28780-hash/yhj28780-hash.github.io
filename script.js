@@ -11,6 +11,9 @@ const realShootProof = document.querySelector("#real-shoot-proof");
 const realShootMetricsGrid = document.querySelector("#real-shoot-metrics-grid");
 const dialog = document.querySelector("#work-dialog");
 const dialogVideo = document.querySelector("#dialog-video");
+const dialogVideoActions = document.querySelector("#dialog-video-actions");
+const dialogVideoFallback = document.querySelector("#dialog-video-fallback");
+const dialogVideoError = document.querySelector("#dialog-video-error");
 const dialogPoster = document.querySelector("#dialog-poster");
 const dialogPlaceholder = document.querySelector("#dialog-placeholder");
 const dialogCategory = document.querySelector("#dialog-category");
@@ -198,6 +201,9 @@ function openWork(workId) {
   dialogVideo.hidden = true;
   dialogVideo.removeAttribute("src");
   dialogVideo.preload = "none";
+  dialogVideoActions.hidden = true;
+  dialogVideoFallback.removeAttribute("href");
+  dialogVideoError.hidden = true;
   dialogPlaceholder.hidden = Boolean(work.poster || work.video);
 
   if (work.poster) {
@@ -209,6 +215,8 @@ function openWork(workId) {
     dialogVideo.src = work.video;
     dialogVideo.poster = work.poster;
     dialogVideo.hidden = false;
+    dialogVideoActions.hidden = false;
+    dialogVideoFallback.href = work.video;
     dialogPoster.hidden = true;
   }
 
@@ -221,6 +229,9 @@ function resetDialogMedia() {
   dialogVideo.removeAttribute("poster");
   dialogVideo.load();
   dialogVideo.hidden = true;
+  dialogVideoActions.hidden = true;
+  dialogVideoFallback.removeAttribute("href");
+  dialogVideoError.hidden = true;
   dialogPoster.removeAttribute("src");
   dialogPoster.hidden = true;
   dialogPlaceholder.hidden = false;
@@ -268,6 +279,15 @@ function createComparePanel(pair, mode) {
   button.addEventListener("click", () => openComparison(pair, mode));
   return button;
 }
+
+dialogVideo?.addEventListener("loadeddata", () => {
+  dialogVideoError.hidden = true;
+});
+
+dialogVideo?.addEventListener("error", () => {
+  dialogVideoError.hidden = false;
+  dialogVideoActions.hidden = false;
+});
 
 function renderComparisons() {
   if (!compareGrid) return;
