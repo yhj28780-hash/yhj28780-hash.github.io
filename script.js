@@ -417,7 +417,7 @@ if (reducedMotion.matches || !("IntersectionObserver" in window)) {
       entry.target.classList.add("is-visible");
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.14 });
+  }, { threshold: 0.01 });
   revealElements.forEach((element) => observer.observe(element));
 }
 

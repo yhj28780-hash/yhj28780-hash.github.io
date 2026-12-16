@@ -242,6 +242,7 @@ assert.match(script, /work\.evidenceNote/);
 assert.match(script, /preload\s*=\s*["']none["']/);
 assert.match(script, /matchMedia\(["']\(prefers-reduced-motion: reduce\)["']\)/);
 assert.match(script, /matchMedia\(["']\(max-width: 820px\)["']\)/);
+assert.match(script, /threshold:\s*0\.01/);
 assert.match(script, /mobileMenuMedia\.addEventListener\(["']change["']/);
 assert.match(css, /hero-water, \.hero-particles \{ display: none; \}/);
 
