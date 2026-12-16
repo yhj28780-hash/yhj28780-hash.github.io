@@ -217,6 +217,7 @@ assert.match(html, /id=["']real-shoot-metrics-grid["']/);
 assert.match(script, /const INITIAL_VISIBLE_WORKS = 6/);
 assert.match(script, /expandedCategory/);
 assert.match(script, /selectedWorks\.slice\(0, INITIAL_VISIBLE_WORKS\)/);
+assert.match(script, /mobileMenuMedia\.matches/);
 assert.match(script, /worksToggle\?\.addEventListener\(["']click["']/);
 assert.match(css, /\.works-toggle/);
 assert.match(script, /function renderWorks/);

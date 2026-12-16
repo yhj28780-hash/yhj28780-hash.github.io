@@ -115,7 +115,7 @@ function createWorkCard(work, index) {
 function updateWorksToggle(category, total) {
   if (!worksToggle) return;
   const expanded = expandedCategory === category;
-  worksToggle.hidden = total <= INITIAL_VISIBLE_WORKS;
+  worksToggle.hidden = mobileMenuMedia.matches || total <= INITIAL_VISIBLE_WORKS;
   worksToggle.textContent = expanded ? "收起作品" : `查看更多作品（共 ${total} 个）`;
   worksToggle.setAttribute("aria-expanded", String(expanded));
 }
@@ -162,7 +162,9 @@ function renderWorks(category) {
   workGrid.classList.toggle("work-grid--real", category === "real-shoot");
   renderRealShootMetrics(category === "real-shoot");
   const expanded = expandedCategory === category;
-  const visibleWorks = expanded ? selectedWorks : selectedWorks.slice(0, INITIAL_VISIBLE_WORKS);
+  const visibleWorks = expanded || mobileMenuMedia.matches
+    ? selectedWorks
+    : selectedWorks.slice(0, INITIAL_VISIBLE_WORKS);
   workGrid.replaceChildren(...visibleWorks.map(createWorkCard));
   updateWorksToggle(category, selectedWorks.length);
 }
