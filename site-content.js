@@ -13,7 +13,7 @@ window.PORTFOLIO_CATEGORY_LABELS = {
   "ai-batch": "AI 批量作品",
 };
 
-const RECREATION_MEDIA_BASE = "https://github.com/yhj28780-hash/yhj28780-hash.github.io/releases/download/portfolio-recreation-v2";
+const MEDIA_BASE = "https://media.yanghangjian.top";
 const RECREATION_MORE_IDS = [1, 2, 4, 5, 7];
 const RECREATION_MORE_WORKS = RECREATION_MORE_IDS.map((number, index) => {
   const id = String(number).padStart(2, "0");
@@ -24,7 +24,7 @@ const RECREATION_MORE_WORKS = RECREATION_MORE_IDS.map((number, index) => {
     summary: "按编号确认的 AI 真人复刻成片。更多作品区只展示复刻结果，不加入原始视频，也不附加未经核验的业务数据。",
     role: "参考拆解 / AI 生成 / 成片筛选 / 质量复核",
     poster: `assets/works/ai-recreation/recreation-${id}.webp`,
-    video: `${RECREATION_MEDIA_BASE}/pair-${id}-recreation.mp4`,
+    video: `${MEDIA_BASE}/pair-${id}-recreation.mp4`,
     tone: ["rose", "jade", "sand", "slate", "cyan"][index],
   };
 });
@@ -48,7 +48,7 @@ window.PORTFOLIO_WORKS = [
     resultTag: "强成交",
     evidenceNote: "数据归属于对应款号案例；当前播放视频为同款代表作品。",
     poster: "assets/works/ai-batch/04-c32e003.webp",
-    video: "assets/works/ai-batch/04-c32e003.mp4",
+    video: `${MEDIA_BASE}/04-c32e003.mp4`,
     tone: "gold",
   },
   {
@@ -68,7 +68,7 @@ window.PORTFOLIO_WORKS = [
     resultTag: "成交转化",
     evidenceNote: "数据归属于对应款号案例；当前播放视频为同款代表作品。",
     poster: "assets/works/ai-batch/05-d5me004-oct.webp",
-    video: "assets/works/ai-batch/05-d5me004-oct.mp4",
+    video: `${MEDIA_BASE}/05-d5me004-oct.mp4`,
     tone: "rose",
   },
 ];
@@ -126,7 +126,7 @@ const REAL_SHOOT_GALLERY = REAL_SHOOT_GALLERY_FILES.map((fileSku, index) => {
       : null,
     resultTag: metric ? `${quarter} 销售 TOP ${metric.rank}` : "补充作品",
     poster: `assets/works/real-shoot-gallery/${fileSku.toLowerCase()}.webp`,
-    video: `assets/works/real-shoot-gallery/${fileSku.toLowerCase()}.mp4`,
+    video: `${MEDIA_BASE}/${fileSku.toLowerCase()}.mp4`,
     tone: ["rose", "jade", "gold", "sand", "slate", "olive", "cyan", "amber", "indigo"][index % 9],
   };
 });
@@ -141,9 +141,9 @@ window.RECREATION_COMPARISONS = [8, 3, 6].map((number) => {
   return {
     id: `compare-${id}`,
     title: `真人复刻精准对比｜第 ${id} 组`,
-    sourceVideo: `${RECREATION_MEDIA_BASE}/pair-${id}-source.mp4`,
+    sourceVideo: `${MEDIA_BASE}/pair-${id}-source.mp4`,
     sourcePoster: `assets/works/ai-recreation/source-${id}.webp`,
-    recreationVideo: `${RECREATION_MEDIA_BASE}/pair-${id}-recreation.mp4`,
+    recreationVideo: `${MEDIA_BASE}/pair-${id}-recreation.mp4`,
     recreationPoster: `assets/works/ai-recreation/recreation-${id}.webp`,
   };
 });

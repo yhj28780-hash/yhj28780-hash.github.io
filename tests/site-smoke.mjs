@@ -1,7 +1,5 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -35,6 +33,8 @@ assert.ok(realShootIndex >= 0 && realShootIndex < recreationIndex && recreationI
 assert.match(filterMarkup, /class=["']is-active["'][^>]*data-filter=["']real-shoot["'][^>]*aria-pressed=["']true["']/);
 
 const resumeRelativePath = "assets/resume/yang-hangjian-ai-video-resume-v2.pdf";
+const mediaBase = "https://media.yanghangjian.top";
+const resumeMediaUrl = `${mediaBase}/yang-hangjian-ai-video-resume-v2.pdf`;
 const resumePath = new URL(`../${resumeRelativePath}`, import.meta.url);
 assert.ok(existsSync(resumePath), "verified V2 resume PDF should exist");
 if (existsSync(resumePath)) {
@@ -46,7 +46,7 @@ assert.equal((html.match(/data-resume-open/g) || []).length, 3);
 assert.match(html, /id=["']resume-dialog["']/);
 assert.match(html, /id=["']resume-preview["']/);
 assert.match(html, /download=["']杨航健_AI视频项目负责人_简历_V2\.pdf["']/);
-assert.match(html, new RegExp(resumeRelativePath.replaceAll("/", "\\/")));
+assert.match(html, new RegExp(resumeMediaUrl.replaceAll("/", "\\/")));
 assert.match(html, /class=["'][^"']*hero-resume-card[^"']*["']/);
 assert.match(html, /AI 视频项目负责人 \+ 摄像师/);
 assert.match(html, /四年累计完成 6,000\+ 条视频/);
@@ -183,64 +183,31 @@ assert.ok(realShootWorks.slice(16).every((work) => !work.sku && !work.clicks && 
 for (const work of batchWorks) {
   if (!work.poster || !work.video) continue;
   const posterPath = new URL(`../${work.poster}`, import.meta.url);
-  const videoPath = new URL(`../${work.video}`, import.meta.url);
   assert.ok(existsSync(posterPath), `${work.id} poster should exist`);
-  assert.ok(existsSync(videoPath), `${work.id} video should exist`);
+  assert.match(work.video, /^https:\/\/media\.yanghangjian\.top\/(?:04-c32e003|05-d5me004-oct)\.mp4$/);
   if (existsSync(posterPath)) {
     const posterSize = statSync(posterPath).size;
     assert.ok(posterSize > 0 && posterSize < 300_000, `${work.id} poster should be below 300 KB`);
   }
-  if (existsSync(videoPath)) {
-    const videoSize = statSync(videoPath).size;
-    assert.ok(videoSize > 0 && videoSize < 25 * 1024 * 1024, `${work.id} video should be below 25 MB`);
-    const probe = spawnSync("ffprobe", [
-      "-v", "error",
-      "-select_streams", "v:0",
-      "-show_entries", "stream=codec_name,width",
-      "-show_entries", "format=duration",
-      "-of", "json",
-      fileURLToPath(videoPath),
-    ], { encoding: "utf8" });
-    assert.equal(probe.status, 0, `${work.id} should be readable by ffprobe: ${probe.stderr}`);
-    const metadata = JSON.parse(probe.stdout);
-    assert.equal(metadata.streams?.[0]?.codec_name, "h264", `${work.id} should use H.264`);
-    assert.ok(metadata.streams?.[0]?.width <= 720, `${work.id} should be no wider than 720 px`);
-    assert.ok(Number(metadata.format?.duration) > 0, `${work.id} should have a positive duration`);
-  }
 }
 for (const work of realShootWorks) {
   assert.ok(existsSync(new URL(`../${work.poster}`, import.meta.url)), `${work.id} poster should exist`);
-  const videoPath = new URL(`../${work.video}`, import.meta.url);
-  assert.ok(existsSync(videoPath), `${work.id} video should exist`);
-  const probe = spawnSync("ffprobe", [
-    "-v", "error",
-    "-show_entries", "stream=codec_type,codec_name,pix_fmt,width,height",
-    "-show_entries", "format=duration",
-    "-of", "json",
-    fileURLToPath(videoPath),
-  ], { encoding: "utf8" });
-  assert.equal(probe.status, 0, `${work.id} should be readable by ffprobe: ${probe.stderr}`);
-  const metadata = JSON.parse(probe.stdout);
-  const videoStream = metadata.streams?.find((stream) => stream.codec_type === "video");
-  const audioStream = metadata.streams?.find((stream) => stream.codec_type === "audio");
-  assert.equal(videoStream?.codec_name, "h264", `${work.id} should use H.264 for Android playback`);
-  assert.equal(videoStream?.pix_fmt, "yuv420p", `${work.id} should use yuv420p`);
-  assert.ok(videoStream?.width <= 1080 && videoStream?.height <= 1920, `${work.id} should be at most 1080x1920`);
-  assert.equal(audioStream?.codec_name, "aac", `${work.id} should retain AAC audio`);
+  assert.match(work.video, /^https:\/\/media\.yanghangjian\.top\/[a-z0-9-]+\.mp4$/);
 }
 for (const work of recreationWorks) {
   const posterPath = new URL(`../${work.poster}`, import.meta.url);
   assert.ok(existsSync(posterPath), `${work.id} poster should exist`);
-  assert.match(work.video, /^https:\/\/github\.com\/yhj28780-hash\/yhj28780-hash\.github\.io\/releases\/download\/portfolio-recreation-v2\/pair-\d{2}-recreation\.mp4$/);
+  assert.match(work.video, /^https:\/\/media\.yanghangjian\.top\/pair-\d{2}-recreation\.mp4$/);
 }
+assert.ok(portfolioWorks.every((work) => work.video.startsWith(`${mediaBase}/`)));
 const comparisons = sandbox.window.RECREATION_COMPARISONS;
 assert.equal(comparisons.length, 3);
 assert.deepEqual(Array.from(comparisons, (pair) => pair.id), ["compare-08", "compare-03", "compare-06"]);
 for (const pair of comparisons) {
   assert.ok(existsSync(new URL(`../${pair.sourcePoster}`, import.meta.url)), `${pair.id} sourcePoster should exist`);
   assert.ok(existsSync(new URL(`../${pair.recreationPoster}`, import.meta.url)), `${pair.id} recreationPoster should exist`);
-  assert.match(pair.sourceVideo, /releases\/download\/portfolio-recreation-v2\/pair-\d{2}-source\.mp4$/);
-  assert.match(pair.recreationVideo, /releases\/download\/portfolio-recreation-v2\/pair-\d{2}-recreation\.mp4$/);
+  assert.match(pair.sourceVideo, /^https:\/\/media\.yanghangjian\.top\/pair-\d{2}-source\.mp4$/);
+  assert.match(pair.recreationVideo, /^https:\/\/media\.yanghangjian\.top\/pair-\d{2}-recreation\.mp4$/);
 }
 assert.match(html, /id=["']works-toggle["']/);
 assert.match(html, /id=["']compare-grid["']/);
