@@ -110,7 +110,23 @@ for (const work of batchWorks) {
 }
 for (const work of realShootWorks) {
   assert.ok(existsSync(new URL(`../${work.poster}`, import.meta.url)), `${work.id} poster should exist`);
-  assert.ok(existsSync(new URL(`../${work.video}`, import.meta.url)), `${work.id} video should exist`);
+  const videoPath = new URL(`../${work.video}`, import.meta.url);
+  assert.ok(existsSync(videoPath), `${work.id} video should exist`);
+  const probe = spawnSync("ffprobe", [
+    "-v", "error",
+    "-show_entries", "stream=codec_type,codec_name,pix_fmt,width,height",
+    "-show_entries", "format=duration",
+    "-of", "json",
+    fileURLToPath(videoPath),
+  ], { encoding: "utf8" });
+  assert.equal(probe.status, 0, `${work.id} should be readable by ffprobe: ${probe.stderr}`);
+  const metadata = JSON.parse(probe.stdout);
+  const videoStream = metadata.streams?.find((stream) => stream.codec_type === "video");
+  const audioStream = metadata.streams?.find((stream) => stream.codec_type === "audio");
+  assert.equal(videoStream?.codec_name, "h264", `${work.id} should use H.264 for Android playback`);
+  assert.equal(videoStream?.pix_fmt, "yuv420p", `${work.id} should use yuv420p`);
+  assert.ok(videoStream?.width <= 1080 && videoStream?.height <= 1920, `${work.id} should be at most 1080x1920`);
+  assert.equal(audioStream?.codec_name, "aac", `${work.id} should retain AAC audio`);
 }
 for (const work of recreationWorks) {
   const posterPath = new URL(`../${work.poster}`, import.meta.url);
